@@ -1,20 +1,59 @@
-# Mayor's Office — Player & Modding Guide
+# Mayor's Office: Choice-Based City Simulator
 
-Welcome to the wiki for **Mayor's Office: Choice-Based City Simulator** (C++17, SFML 3.1.0, embedded SQLite 3.54.1).
+[![Build, Test & Release (Windows)](https://github.com/Ahmed-Asif1/mayors-office-sim/actions/workflows/build.yml/badge.svg)](https://github.com/Ahmed-Asif1/mayors-office-sim/actions/workflows/build.yml)
 
-## How to Survive 12 Months
-- **Watch your Monthly Net Budget:** Check the top bar before ending each month. If city upkeep is higher than tax income, adjust the **Tax Policy Slider** (Left / Right or click) to balance Treasury vs. Public Approval.
-- **Aim for 55%+ Public Approval by December:** Finish Month 12 at 55% or higher to win re-election.
-- **Read *The Metropolitan Chronicle* (N):** Red **BREAKING!** investigative stories warn you when your hidden **Corruption Heat** crosses 20, 40, 60, or 75.
-- **Emergency Bond:** If City Treasury drops below $20,000, you can issue a one-time bailout bond (+,000 cash, -8% Approval, +,000/mo debt service).
-- **Midnight Flight:** Reach $120,000 in your **Personal Retainer** to unlock **Flee Country** — safe below 75% Heat, intercepted on the tarmac at 75%+.
+A 12-month political city-management game written in **C++20** with **SFML 3.1.0** and an embedded **SQLite 3.54.1** database. You sit in City Hall, take two phone calls a month, sign directives, and find out what the city thinks in the next morning's paper.
 
-## Quick Controls
-- P / C — Answer the telephone
-- N — Open *The Metropolitan Chronicle*
-- 1–4 — Sign a policy directive
-- H — Toggle Blind Mode (hide/show stat previews)
-- Left / Right — Adjust Tax Policy (or flip Newspaper/Archive pages)
-- Space / Enter — End month & settle treasury
-- M — Mute / unmute audio
-- F11 or Alt+Enter — Toggle fullscreen
+| | |
+| :--- | :--- |
+| **Author** | Muhammad Ahmed (CMS 588722, BSCS16-B) |
+| **Course** | Fundamentals of Computer Programming (CS-110), NUST |
+| **Language** | C++20, CMake, Ninja |
+| **Graphics / Audio** | SFML 3.1.0 (static build, vendored) |
+| **Data** | SQLite 3.54.1 (amalgamation, compiled in) |
+| **Content** | 43 events, 137 choices, 8 endings, 3 save slots |
+
+## Quick start
+
+```bat
+build.bat
+run.bat
+```
+
+Building produces three executables in `build\`:
+
+| Executable | What it does |
+| :--- | :--- |
+| `MayorsOffice.exe` | The game. Needs its `assets` folder next to it. |
+| `SeedCheck.exe` | Validates every event, choice, flag and gate in the seed data. |
+| `SimBot.exe` | Plays 10,000 random terms and prints the ending distribution. |
+
+The SFML libraries and the SQLite source are inside the repository, so there is nothing else to install beyond MSYS2 UCRT64, CMake and Ninja.
+
+## What the game is
+
+- **Public Approval**, **City Treasury**, your **Personal Retainer** and a hidden **Corruption Heat** track drives everything.
+- **Two callers a month** for 12 months, with choices that plant flags and unlock or block later story arcs.
+- **Tax policy slider**, a one-time **Emergency Bond**, a **Blind Mode** that hides stat previews, three save slots, a newspaper, and an archive of past runs.
+- **Eight endings**, from honest re-election to a federal indictment to a flight from the airport.
+
+## Wiki pages
+
+- [[Player Guide]] - how the stats, endings and controls work, plus a few survival tips.
+- [[Modding Guide]] - add your own events and choices by editing SQL only.
+- [[Architecture]] - how the rules, database and presentation layers fit together.
+- [[Building and Testing]] - exact build commands, the test tools and CI.
+- [[Viva Notes]] - short answers to the questions most likely to come up.
+
+## Repository layout
+
+```text
+Mayor Game/
+  include/          headers (no SFML in CityState.hpp)
+  src/              implementations
+  tests/            SeedCheck and SimBot
+  assets/sql/       schema.sql and seed.sql
+  assets/           fonts, textures, audio
+  third_party/      sqlite3 amalgamation + static SFML 3.1.0
+  build.bat         configure, build, copy DLLs
+```

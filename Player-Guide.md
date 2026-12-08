@@ -1,0 +1,72 @@
+# Player Guide
+
+You have 12 months in office. Two callers reach your desk every month, and whatever you sign shows up in *The Metropolitan Chronicle* and in the city's books.
+
+## The four stats
+
+| Stat | What it means | What ends a run |
+| :--- | :--- | :--- |
+| **Public Approval** (0-100%) | Voter trust. It also multiplies monthly tax income. | `0%` at any point is an early recall. |
+| **City Treasury** ($) | Pays the $8,000 monthly upkeep, plus $3,000/mo if you took the Emergency Bond. | `$0` or below is municipal default. |
+| **Personal Retainer** ($) | Your private account. Starts at $5,000. | Does not end a run, but $120,000 unlocks **Flee Country**. |
+| **Corruption Heat** (0-100, hidden) | Federal attention. Never shown as a number. | `85` or more triggers the Dawn Raid ending. |
+
+Heat is shown indirectly: red **BREAKING!** stories appear in the newspaper at Heat `20`, `40`, `60` and `75`, and the music switches to the crisis theme at Heat `60` or from Month `10`.
+
+## The tax slider
+
+Tax policy has five notches. Income is calculated as `Approval x multiplier`, where the multipliers are 60, 80, 100, 140 and 180 dollars per approval point.
+
+| Notch | Monthly Approval |
+| :--- | :--- |
+| Very Low | +4 |
+| Low | +2 |
+| Standard | 0 |
+| High | -3 |
+| Austerity | -6 |
+
+Low taxes cost you money and buy goodwill. Austerity does the opposite. The settlement screen shows the actual numbers before the month advances.
+
+## The Emergency Bond
+
+Available once, when Treasury drops under $20,000. It adds $45,000 immediately, costs 8% Approval, and adds $3,000 to every month's upkeep from then on. It is a way out of a bad month, not a strategy.
+
+## Controls
+
+| Screen | Input | Action |
+| :--- | :--- | :--- |
+| Any | `F11` or `Alt+Enter` | Fullscreen / windowed |
+| Gameplay | `M` | Mute music and effects (not while typing a name) |
+| Main menu | Type, `Backspace`, click | Name, save slot 1-3, start/resume, Blind Mode, Archives |
+| Office hub | `P` or `C`, or click the phone | Answer the next call |
+| Office hub | `N`, or click the newspaper | Open the Chronicle |
+| Office hub | `Left` / `Right`, `[` / `]`, or click a notch | Change tax policy |
+| Office hub | `Space` / `Enter`, or click End Month | Settle the month |
+| Office hub | Click **Emergency Bond** / **Flee Country** | Bailout or escape, when unlocked |
+| Settlement modal | Click, `Space`, `Enter`, `Esc` | Start the next month |
+| Call screen | Click a card, or `1`-`4` | Sign that directive |
+| Call screen | `H` or click the button | Toggle Blind Mode |
+| Newspaper / Archives | `Left` / `Right`, `Esc` | Flip pages, close |
+| Ending screen | Click, `Esc` | Back to the menu or the Archives |
+
+## The eight endings
+
+| Ending | Condition |
+| :--- | :--- |
+| Municipal Default | Treasury reaches `$0` or below |
+| Recalled Early | Approval reaches `0%` before Month 12 ends |
+| Dawn Raid | Heat reaches `85` |
+| Midnight Flight | Click **Flee Country** with Personal `>= $120,000` and Heat `< 75` |
+| Intercepted on the Tarmac | Click **Flee Country** with Personal `>= $120,000` and Heat `>= 75` |
+| Landslide Mandate | Finish Month 12 with Approval `>= 55%` and Heat `< 40` |
+| The Velvet Machine | Finish Month 12 with Approval `>= 55%` and Heat `>= 40` |
+| Concession Speech | Finish Month 12 with Approval `< 55%` |
+
+When two conditions overlap, the game checks in a fixed order: bankruptcy, then early recall, then the federal case, then the player's flight, then the election.
+
+## Survival notes
+
+- Read the budget line before ending a month. If upkeep is bigger than tax income, you are losing money even when nothing dramatic happens.
+- Corruption is quiet until it is not. A choice that looks free usually adds Heat.
+- Blind Mode hides the stat previews. The story reads better, but the numbers get harder.
+- Each save slot keeps its own decision log and run history, so you can compare runs later in the Archives.

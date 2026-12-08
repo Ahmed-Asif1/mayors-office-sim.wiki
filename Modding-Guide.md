@@ -1,15 +1,103 @@
-# Modding Guide: Add Your Own Event (No C++ Needed)
+# Modding Guide: Add Your Own Events
 
-All 43 events and 137 choices live in ssets/sql/seed.sql. You can add new callers or choices without recompiling C++.
+All story content lives in `assets/sql/seed.sql`. You can add callers, choices, flags and newspaper stories without touching C++.
 
-## Rules
-1. **Event ID:** month * 100 + sequence_order (e.g., 104 for a Month 1 event).
-2. **Choice IDs:** event_id * 10 + 1..4 (3 or 4 choices per event).
-3. **Pure Narrative Text:** Keep choice_text free of $, %, or numbers — the game renders stat previews automatically from the numeric columns.
-4. **Soft-Lock Safety:** At least one choice per event must have min_popularity = 0, min_reserves = 0, and delta_reserves >= 0.
+## How the data is shaped
 
-## Steps
-1. Add your INSERT INTO events and INSERT INTO choices rows in ssets/sql/seed.sql.
-2. Copy ssets/sql/seed.sql into uild/assets/sql/seed.sql (or run uild.bat).
-3. Delete uild/mayors_office.db so the game recreates the database on next launch.
-4. Run SeedCheck.exe to verify your new event passes every integrity rule.
+Every event is one row in `events`:
+
+| Column | Meaning |
+| :--- | :--- |
+| `event_id` | `month * 100 + sequence_order`, e.g. `101` is Month 1, first call |
+| `month` | 1 to 12 |
+| `sequence_order` | Order inside the month, normally 1 or 2 |
+| `speaker_name` | Name shown above the dialogue |
+| `portrait_key` | Texture key from `assets/textures/` |
+| `dialogue_text` | What the caller says |
+| `required_flag` | Event only appears if this flag is set, or NULL |
+| `forbidden_flag` | Event is skipped if this flag is set, or NULL |
+
+Every choice is a row in `choices`, pointing at its event:
+
+| Column | Meaning |
+| :--- | :--- |
+| `choice_id` | `event_id * 10 + number`, e.g. `1011` |
+| `event_id` | The event this choice belongs to |
+| `choice_text` | What the player signs. Narrative only. |
+| `min_popularity`, `min_reserves` | Gate: the choice is greyed out below these values |
+| `delta_popularity`, `delta_reserves`, `delta_personal`, `delta_heat` | Stat changes |
+| `sets_flag` | Flag written after the choice, or NULL |
+| `news_headline`, `news_body` | What the Chronicle prints |
+
+## Rules the seed must follow
+
+1. **IDs stay consistent.** `event_id = month * 100 + sequence_order`, `choice_id = event_id * 10 + choice_number`. Duplicate IDs make `SeedCheck` fail.
+2. **Choice text is pure narrative.** No digits, no `$`, no `%`, no `[Requires ...]` tags. The interface builds the requirement line and the stat preview from the numeric columns.
+3. **Every event needs one free choice.** At least one choice must have `min_popularity = 0`, `min_reserves = 0` and `delta_reserves >= 0`, otherwise a broke or unpopular mayor can get stuck.
+4. **Flags must exist before they are used.** If an event has `required_flag` or `forbidden_flag`, some earlier month must set that flag with `sets_flag`. `SeedCheck` checks the month, not just the name.
+5. **Keep the two-call rhythm.** The game asks for two events per month, so new events should slot into an existing month rather than flooding one.
+
+## Adding an event, step by step
+
+1. Pick an unused ID, for example Month 6, third call: `event_id = 603`.
+2. Add the event row and its choices in `assets/sql/seed.sql`, following an existing block.
+
+```sql
+INSERT INTO events (event_id, month, sequence_order, speaker_name, portrait_key,
+                    dialogue_text, required_flag, forbidden_flag)
+VALUES (603, 6, 3, 'City Engineer', 'judge',
+        'The river wall is holding, Mayor, but only just. I can start repairs tonight or wait for the spring budget.',
+        NULL, NULL);
+
+INSERT INTO choices (choice_id, event_id, choice_text, min_popularity, min_reserves,
+                     delta_popularity, delta_reserves, delta_personal, delta_heat,
+                     sets_flag, news_headline, news_body)
+VALUES
+(6031, 603, 'Start the repairs tonight and pay the overtime', 0, 30000,
+ 6, -30000, 0, -2, 'river_wall_fixed',
+ 'RIVER WALL REPAIRS BEGIN BEFORE THE THAW',
+ 'Crews worked through the night along the east bank while the mayor toured the site at dawn.'),
+(6032, 603, 'Wait for the spring budget and hope the wall holds', 0, 0,
+ -4, 0, 0, 0, NULL,
+ 'CITY WAITS ON RIVER WALL REPAIRS',
+ 'Opposition councillors called the delay short-sighted as engineers warned of a narrow margin.');
+```
+
+3. If you add a gate on a later event, use the flag you just set:
+
+```sql
+UPDATE events SET required_flag = 'river_wall_fixed' WHERE event_id = 604;
+```
+
+4. Rebuild or copy the seed, then recreate the database:
+
+```bat
+build.bat
+```
+
+or, for a quick edit:
+
+```bat
+copy assets\sql\seed.sql build\assets\sql\seed.sql
+del build\mayors_office.db
+```
+
+5. Run the validator:
+
+```bat
+build\SeedCheck.exe --no-pause
+```
+
+`SeedCheck` walks every event and choice and complains about broken flags, impossible gates, missing safe choices, empty text, duplicate IDs, or rumor tiers that cannot be reached. If it passes, the data is safe to ship.
+
+## Portraits
+
+`portrait_key` is the file name without `.png` inside `assets/textures/` (`treasurer`, `editor`, `judge`, `mob_boss`, and so on). Unknown keys fall back to a generated silhouette, so a typo never crashes the game, but it will look odd.
+
+## Balance testing
+
+`SimBot.exe` plays ten thousand random runs against your data and prints how often each ending happens. If one ending appears 90% of the time, the numbers are off. Run it after every meaningful data change:
+
+```bat
+build\SimBot.exe --no-pause
+```
