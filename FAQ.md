@@ -1,5 +1,4 @@
-# Viva Notes
-
+# Frequently Asked Questions
 Short answers to the questions that usually come up. Each one points at the file where the answer lives.
 
 ## 1. Why SQLite for a course project?
