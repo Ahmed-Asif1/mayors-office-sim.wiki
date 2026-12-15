@@ -43,7 +43,7 @@ The SFML libraries and the SQLite source are inside the repository, so there is 
 - [[Modding Guide]] - add your own events and choices by editing SQL only.
 - [[Architecture]] - how the rules, database and presentation layers fit together.
 - [[Building and Testing]] - exact build commands, the test tools and CI.
-- [[Viva Notes]] - short answers to the questions most likely to come up.
+- [[FAQ]] - short answers to the questions most likely to come up.
 
 ## Repository layout
 
