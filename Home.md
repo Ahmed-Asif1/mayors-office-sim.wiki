@@ -32,7 +32,7 @@ The SFML libraries and the SQLite source are inside the repository, so there is 
 
 ## What the game is
 
-- **Public Approval**, **City Treasury**, your **Personal Retainer** and a hidden **Corruption Heat** track drives everything.
+- **Public Approval**, **City Treasury**, your **Personal Cash** and a hidden **Corruption Heat** track drive everything.
 - **Two callers a month** for 12 months, with choices that plant flags and unlock or block later story arcs.
 - **Tax policy slider**, a one-time **Emergency Bond**, a **Blind Mode** that hides stat previews, three save slots, a newspaper, and an archive of past runs.
 - **Eight endings**, from honest re-election to a federal indictment to a flight from the airport.

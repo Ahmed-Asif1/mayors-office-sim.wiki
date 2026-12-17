@@ -8,7 +8,7 @@ You have 12 months in office. Two callers reach your desk every month, and whate
 | :--- | :--- | :--- |
 | **Public Approval** (0-100%) | Voter trust. It also multiplies monthly tax income. | `0%` at any point is an early recall. |
 | **City Treasury** ($) | Pays the $8,000 monthly upkeep, plus $3,000/mo if you took the Emergency Bond. | `$0` or below is municipal default. |
-| **Personal Retainer** ($) | Your private account. Starts at $5,000. | Does not end a run, but $120,000 unlocks **Flee Country**. |
+| **Personal Cash** ($) | Your private account. Starts at $5,000. | Does not end a run, but $120,000 unlocks **Flee Country**. |
 | **Corruption Heat** (0-100, hidden) | Federal attention. Never shown as a number. | `85` or more triggers the Dawn Raid ending. |
 
 Heat is shown indirectly: red **BREAKING!** stories appear in the newspaper at Heat `20`, `40`, `60` and `75`, and the music switches to the crisis theme at Heat `60` or from Month `10`.
@@ -37,7 +37,8 @@ Available once, when Treasury drops under $20,000. It adds $45,000 immediately, 
 | :--- | :--- | :--- |
 | Any | `F11` or `Alt+Enter` | Fullscreen / windowed |
 | Gameplay | `M` | Mute music and effects (not while typing a name) |
-| Main menu | Type, `Backspace`, click | Name, save slot 1-3, start/resume, Blind Mode, Archives |
+| Main menu | Type, `Backspace`, click | Name, save slot 1-3, start/resume, How to Play, Blind Mode, Archives |
+| Office hub | Click `?` or press `?` / `F1` | Open the 1-page How to Play briefing (`Space`, `Enter`, or `Esc` to close) |
 | Office hub | `P` or `C`, or click the phone | Answer the next call |
 | Office hub | `N`, or click the newspaper | Open the Chronicle |
 | Office hub | `Left` / `Right`, `[` / `]`, or click a notch | Change tax policy |

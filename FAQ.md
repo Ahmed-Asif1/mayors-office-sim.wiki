@@ -23,7 +23,7 @@ Replace deletes the row first. `save_slots` owns `decision_log` and `run_history
 
 ## 6. How does saving work?
 
-Every choice and every month calls `DatabaseManager::saveSlot`. It writes the stats, month, tax index, flags and the month's caller queue. Loading a slot restores exactly those values, which is why resuming mid-month works.
+Every choice and every month calls `DatabaseManager::saveGame`. It writes the stats, month, tax index, flags and the month's caller queue. Loading a slot restores exactly those values, which is why resuming mid-month works.
 
 ## 7. How are endings decided?
 
@@ -53,7 +53,7 @@ The world is always 1280x720. `applyLetterboxView` fits that into the real windo
 
 ## 12. What C++20 features are used?
 
-Only the readable ones: `std::string::starts_with` for name and page checks, `contains` on containers instead of `find(...) != end()`, and structured bindings when walking maps of buttons. No ranges pipelines or experimental features; the goal was code a first-year student can explain line by line.
+Only the readable ones: `std::string::starts_with` for name and prefix checks, `contains` on containers instead of `find(...) != end()`, `std::string_view` for lightweight text helpers, and `std::ranges::sort` / `std::ranges::reverse`. The goal was code a first-year student can explain line by line.
 
 ## 13. Why `using namespace std` in the `.cpp` files only?
 
@@ -61,7 +61,7 @@ It removes `std::` noise from implementation files without leaking names into he
 
 ## 14. How is audio handled?
 
-`AudioManager` keeps two music streams and cross-fades between the office and crisis themes with a small state machine. Sound effects run through a pool of `sf::Sound` objects so the phone and the gavel can overlap. `M` toggles mute, except while typing a name on the menu.
+`AudioManager` streams one `sf::Music` track at a time and transitions between tracks using a 3-state fade (`FADING_OUT` -> swap track -> `FADING_IN` -> `STEADY`). Sound effects run through a pool of up to 8 `sf::Sound` objects so the phone and the gavel can overlap. `M` toggles mute, except while typing a name on the menu.
 
 ## 15. What would you add next?
 

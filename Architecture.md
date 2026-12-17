@@ -6,9 +6,9 @@ The project is split into three layers, and the rule is simple: game rules never
 
 | Layer | Files | Job |
 | :--- | :--- | :--- |
-| **Rules** | `include/CityState.hpp`, `src/CityState.cpp`, `include/Constants.hpp`, `include/EventModels.hpp` | Choice gating, stat maths, monthly settlement, ending checks. No SFML includes. |
+| **Rules** | `include/CityState.hpp`, `src/CityState.cpp`, `include/Constants.hpp`, `include/EventModels.hpp`, `include/Endings.hpp`, `src/Endings.cpp` | Choice gating, stat maths, monthly settlement, ending checks and stories. No SFML includes. |
 | **Data** | `include/DatabaseManager.hpp`, `src/DatabaseManager.cpp`, `assets/sql/` | Schema, seed import, save/load, decision log, rumors, run history. |
-| **Presentation** | `src/Game.cpp`, `src/main.cpp`, `src/UIWidgets.cpp`, `src/AssetManager.cpp`, `src/AudioManager.cpp` | Window, screens, drawing, input, sound. |
+| **Presentation** | `src/Game.cpp`, `src/GameInput.cpp`, `src/GameRender.cpp`, `src/GameRenderOverlays.cpp`, `include/Layout.hpp`, `src/main.cpp`, `src/UIWidgets.cpp`, `src/AssetManager.cpp`, `src/AudioManager.cpp` | Window, screens, drawing, input, sound. |
 
 `SeedCheck` and `SimBot` link the rules and data layers directly, which is why they can run 10,000 terms in a second without a window.
 
@@ -17,14 +17,19 @@ The project is split into three layers, and the rule is simple: game rules never
 | File | Responsibility |
 | :--- | :--- |
 | `main.cpp` | Sets DPI awareness, finds the executable folder, opens the window, calls `Game::run()` |
-| `Game.hpp/.cpp` | State machine and screen router: menu, office, call, newspaper, settlement, ending |
+| `Game.hpp` / `Game.cpp` | Window setup, 60 FPS loop, `update()`, and gameplay actions (calls, end month, endings) |
+| `GameInput.cpp` | Mouse and keyboard input routing for every screen |
+| `GameRender.cpp` | Main menu, HUD, office desk, end-of-month popup, phone call dialogue |
+| `GameRenderOverlays.cpp` | Newspaper, ending screen + performance chart, past-terms archive |
+| `Layout.hpp` | All named 1280x720 screen rectangles and button positions |
 | `CityState.hpp/.cpp` | The save state plus `meetsRequirements`, `applyChoice`, `advanceMonth`, and the three ending checks |
 | `Constants.hpp` | Every tunable number in one place: stats, taxes, thresholds, paths, hotspots |
-| `EventModels.hpp` | `EventData`, `ChoiceData`, `PlayerStats`, `ScreenState`, `EndingType` |
-| `DatabaseManager.hpp/.cpp` | SQLite connection, prepared statements, save slots, logs, archives |
-| `UIWidgets.hpp/.cpp` | Text wrapping, fitting, centring, currency formatting, cards, buttons |
-| `AssetManager.hpp/.cpp` | Texture and font cache, procedural fallbacks |
-| `AudioManager.hpp/.cpp` | Music cross-fade, sound effect pool, mute |
+| `Endings.hpp/.cpp` | All 8 ending codes, titles, and epilogue stories |
+| `EventModels.hpp` | `EventData`, `ChoiceData`, `NewsEntry`, `RunRecord`, `ScreenState`, `EndingType`, `trimText` |
+| `DatabaseManager.hpp/.cpp` | SQLite connection, `prepare()` + `SqlQuery`, save slots, logs, archives |
+| `UIWidgets.hpp/.cpp` | Shared color palette, `drawText`/`drawWrappedText`, wrapping, fitting, currency formatting, cards, buttons |
+| `AssetManager.hpp/.cpp` | Texture and 3 newspaper serif font cache, simple bordered fallbacks |
+| `AudioManager.hpp/.cpp` | Music fade transitions (fade-out -> swap -> fade-in), sound effect pool, mute |
 
 ## A choice, from click to newspaper
 
@@ -57,7 +62,7 @@ Endings are checked in a fixed order so a single month cannot produce two result
 
 **Text helpers instead of raw `sf::Text`.** SFML does not wrap text, and glyph widths are not uniform. `wrapText` measures real glyphs, `fitTextToWidth` shrinks headings, and the draw helpers keep the same padding on every screen.
 
-**Procedural fallbacks.** `AssetManager` generates a silhouette if a portrait file is missing. A typo in a texture key never crashes the game mid-call.
+**Simple fallback boxes.** `AssetManager` generates a bordered placeholder rectangle if an image file is missing. A typo in a texture key never crashes the game mid-call.
 
 ## Database tables
 
