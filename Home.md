@@ -4,6 +4,8 @@
 
 A 12-month political city-management game written in **C++20** with **SFML 3.1.0** and an embedded **SQLite 3.54.1** database. You sit in City Hall, take two phone calls a month, sign directives, and find out what the city thinks in the next morning's paper.
 
+![Mayor's Office Desk](https://raw.githubusercontent.com/Ahmed-Asif1/mayors-office-sim/main/docs/screenshots/office-desk.png)
+
 | | |
 | :--- | :--- |
 | **Author** | Muhammad Ahmed (CMS 588722, BSCS16-B) |
