@@ -3,7 +3,7 @@ Short answers to the questions that usually come up. Each one points at the file
 
 ## 1. Why SQLite for a course project?
 
-The story is data, not code: 43 events, 137 choices, gates, flags and newspaper text. Keeping it in SQL means the game rules stay small, the content can be edited without recompiling, and saving a run is a normal transaction. SQLite is embedded, so the executable still ships as one folder.
+The story is data, not code: 46 events, 146 choices, gates, flags and newspaper text. Keeping it in SQL means the game rules stay small, the content can be edited without recompiling, and saving a run is a normal transaction. SQLite is embedded, so the executable still ships as one folder.
 
 ## 2. Why is there no SFML in `CityState`?
 

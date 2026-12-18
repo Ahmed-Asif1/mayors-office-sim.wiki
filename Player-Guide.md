@@ -31,20 +31,33 @@ Low taxes cost you money and buy goodwill. Austerity does the opposite. The sett
 
 Available once, when Treasury drops under $20,000. It adds $45,000 immediately, costs 8% Approval, and adds $3,000 to every month's upkeep from then on. It is a way out of a bad month, not a strategy.
 
+## Strategic Desk Actions (3-Month Cooldown)
+
+Once every 3 months, you can use one optional move right from the desk blotter:
+
+- **Public Rally:** Spend `$15,000` Treasury to gain `+6%` Approval.
+- **Backroom Deal:** Pocket `+$14,000` Personal Cash at the cost of `-3%` Approval and `+10` hidden Heat.
+
+## Timed Urgent Calls
+
+High-stakes crisis calls (9 events, including Federal Prosecutor and Council Speaker calls) ring with a crimson **URGENT** badge and a live **15-second countdown bar**. Hesitating until time runs out closes the call with a `-5%` Approval penalty.
+
 ## Controls
 
 | Screen | Input | Action |
 | :--- | :--- | :--- |
 | Any | `F11` or `Alt+Enter` | Fullscreen / windowed |
 | Gameplay | `M` | Mute music and effects (not while typing a name) |
-| Main menu | Type, `Backspace`, click | Name, save slot 1-3, start/resume, How to Play, Blind Mode, Archives |
-| Office hub | Click `?` or press `?` / `F1` | Open the 1-page How to Play briefing (`Space`, `Enter`, or `Esc` to close) |
+| Main menu | Type, `Backspace`, click | Name, Save 1-3, Resume / New Game / Play, How to Play, Blind Mode, Archives |
+| Office hub | Click `?` or press `?` / `F1` | Open the 3-icon visual How to Play card (`Space`, `Enter`, or `Esc` to close) |
 | Office hub | `P` or `C`, or click the phone | Answer the next call |
 | Office hub | `N`, or click the newspaper | Open the Chronicle |
 | Office hub | `Left` / `Right`, `[` / `]`, or click a notch | Change tax policy |
+| Office hub | Click **Public Rally** / **Backroom Deal** | Optional strategic move (3-month cooldown) |
 | Office hub | `Space` / `Enter`, or click End Month | Settle the month |
-| Office hub | Click **Emergency Bond** / **Flee Country** | Bailout or escape, when unlocked |
+| Office hub | Click **Emergency Bond** / **Flee Country** | Appears only when unlocked (`Treasury < $20k` / `Personal >= $120k`) |
 | Settlement modal | Click, `Space`, `Enter`, `Esc` | Start the next month |
+| Call screen | Click / `Space` while typing | Skip typewriter reveal instantly |
 | Call screen | Click a card, or `1`-`4` | Sign that directive |
 | Call screen | `H` or click the button | Toggle Blind Mode |
 | Newspaper / Archives | `Left` / `Right`, `Esc` | Flip pages, close |

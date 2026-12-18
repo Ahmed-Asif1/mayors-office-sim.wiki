@@ -11,7 +11,7 @@ A 12-month political city-management game written in **C++20** with **SFML 3.1.0
 | **Language** | C++20, CMake, Ninja |
 | **Graphics / Audio** | SFML 3.1.0 (static build, vendored) |
 | **Data** | SQLite 3.54.1 (amalgamation, compiled in) |
-| **Content** | 43 events, 137 choices, 8 endings, 3 save slots |
+| **Content** | 46 events, 146 choices, 8 endings, 3 save slots |
 
 ## Quick start
 
@@ -99,7 +99,7 @@ Available once, when Treasury drops under $20,000. It adds $45,000 immediately, 
 | :--- | :--- | :--- |
 | Any | `F11` or `Alt+Enter` | Fullscreen / windowed |
 | Gameplay | `M` | Mute music and effects (not while typing a name) |
-| Main menu | Type, `Backspace`, click | Name, save slot 1-3, start/resume, Blind Mode, Archives |
+| Main menu | Type, `Backspace`, click | Name, Save 1-3, Resume / New Game / Play, How to Play, Blind Mode, Archives |
 | Office hub | `P` or `C`, or click the phone | Answer the next call |
 | Office hub | `N`, or click the newspaper | Open the Chronicle |
 | Office hub | `Left` / `Right`, `[` / `]`, or click a notch | Change tax policy |
@@ -416,7 +416,7 @@ Short answers to the questions that usually come up. Each one points at the file
 
 ## 1. Why SQLite for a course project?
 
-The story is data, not code: 43 events, 137 choices, gates, flags and newspaper text. Keeping it in SQL means the game rules stay small, the content can be edited without recompiling, and saving a run is a normal transaction. SQLite is embedded, so the executable still ships as one folder.
+The story is data, not code: 46 events, 146 choices, gates, flags and newspaper text. Keeping it in SQL means the game rules stay small, the content can be edited without recompiling, and saving a run is a normal transaction. SQLite is embedded, so the executable still ships as one folder.
 
 ## 2. Why is there no SFML in `CityState`?
 

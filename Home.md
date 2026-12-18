@@ -11,7 +11,7 @@ A 12-month political city-management game written in **C++20** with **SFML 3.1.0
 | **Language** | C++20, CMake, Ninja |
 | **Graphics / Audio** | SFML 3.1.0 (static build, vendored) |
 | **Data** | SQLite 3.54.1 (amalgamation, compiled in) |
-| **Content** | 43 events, 137 choices, 8 endings, 3 save slots |
+| **Content** | 46 events (9 timed Urgent calls), 146 choices, 8 endings, 3 saves |
 
 ## Quick start
 
@@ -33,8 +33,8 @@ The SFML libraries and the SQLite source are inside the repository, so there is 
 ## What the game is
 
 - **Public Approval**, **City Treasury**, your **Personal Cash** and a hidden **Corruption Heat** track drive everything.
-- **Two callers a month** for 12 months, with choices that plant flags and unlock or block later story arcs.
-- **Tax policy slider**, a one-time **Emergency Bond**, a **Blind Mode** that hides stat previews, three save slots, a newspaper, and an archive of past runs.
+- **Two callers a month** for 12 months, including **timed Urgent crisis calls** (15s countdown), typewriter dialogue, and choices that plant flags to unlock or block later story arcs.
+- **Tax policy slider**, rare **Desk Actions** (Public Rally / Backroom Deal on a 3-month cooldown), a one-time **Emergency Bond**, graceful **Blind Mode**, a 3-icon visual tutorial, live **Crisis Office** art swaps, three saves (`Save 1-3`), a broadsheet newspaper, and an archive of past runs.
 - **Eight endings**, from honest re-election to a federal indictment to a flight from the airport.
 
 ## Wiki pages
