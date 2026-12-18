@@ -11,7 +11,7 @@ A 12-month political city-management game written in **C++20** with **SFML 3.1.0
 | **Language** | C++20, CMake, Ninja |
 | **Graphics / Audio** | SFML 3.1.0 (static build, vendored) |
 | **Data** | SQLite 3.54.1 (amalgamation, compiled in) |
-| **Content** | 46 events, 146 choices, 8 endings, 3 save slots |
+| **Content** | 48 events (10 timed Urgent calls), 152 choices, 12 portraits, 8 endings, 3 saves |
 
 ## Quick start
 
@@ -229,7 +229,7 @@ build\SeedCheck.exe --no-pause
 
 ## Portraits
 
-`portrait_key` is the file name without `.png` inside `assets/textures/` (`treasurer`, `editor`, `judge`, `mob_boss`, and so on). Unknown keys fall back to a simple bordered placeholder box, so a typo never crashes the game, but it will look odd.
+`portrait_key` is the file name without `.png` inside `assets/textures/` (`treasurer`, `editor`, `judge`, `mob_boss`, `developer`, and so on — 12 portraits total). Unknown keys fall back to a simple bordered placeholder box, so a typo never crashes the game, but it will look odd.
 
 ## Balance testing
 
@@ -317,7 +317,7 @@ Endings are checked in a fixed order so a single month cannot produce two result
 | `decision_log` | Every choice taken, by month |
 | `rumors` | Heat-tier newspaper stories |
 | `past_runs` | Archive summary of finished runs |
-| `run_history` | News items for archived runs |
+| `run_history` | Monthly Approval and Treasury snapshots (M0..M12) for the Ending Screen chart |
 
 Deleting a save slot cascades to its log and history. When a run ends, `Game` snapshots the news and history into memory before deleting the slot, because the ending screen still needs them.
 
@@ -416,7 +416,7 @@ Short answers to the questions that usually come up. Each one points at the file
 
 ## 1. Why SQLite for a course project?
 
-The story is data, not code: 46 events, 146 choices, gates, flags and newspaper text. Keeping it in SQL means the game rules stay small, the content can be edited without recompiling, and saving a run is a normal transaction. SQLite is embedded, so the executable still ships as one folder.
+The story is data, not code: 48 events, 152 choices, gates, flags and newspaper text. Keeping it in SQL means the game rules stay small, the content can be edited without recompiling, and saving a run is a normal transaction. SQLite is embedded, so the executable still ships as one folder.
 
 ## 2. Why is there no SFML in `CityState`?
 
@@ -466,7 +466,7 @@ The world is always 1280x720. `applyLetterboxView` fits that into the real windo
 
 ## 12. What C++20 features are used?
 
-Only the readable ones: `std::string::starts_with` for name and prefix checks, `contains` on containers instead of `find(...) != end()`, `std::string_view` for lightweight text helpers, and `std::ranges::sort` / `std::ranges::reverse`. The goal was code a first-year student can explain line by line.
+Only the readable ones: `std::string::starts_with` for prefix checks and `.contains(...)` on sets/maps instead of `find(...) != end()`. Standard `const std::string&` and `std::sort` stay familiar so a first-year student can explain every line.
 
 ## 13. Why `using namespace std` in the `.cpp` files only?
 

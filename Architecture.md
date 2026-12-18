@@ -28,7 +28,7 @@ The project is split into three layers, and the rule is simple: game rules never
 | `EventModels.hpp` | `EventData`, `ChoiceData`, `NewsEntry`, `RunRecord`, `ScreenState`, `EndingType`, `trimText` |
 | `DatabaseManager.hpp/.cpp` | SQLite connection, `prepare()` + `SqlQuery`, save slots, logs, archives |
 | `UIWidgets.hpp/.cpp` | Shared color palette, `drawText`/`drawWrappedText`, wrapping, fitting, currency formatting, cards, buttons |
-| `AssetManager.hpp/.cpp` | Texture and 3 newspaper serif font cache, simple bordered fallbacks |
+| `AssetManager.hpp/.cpp` | Texture and dual-font cache (Segoe UI sans-serif + 3 editorial serif fonts), simple bordered fallbacks |
 | `AudioManager.hpp/.cpp` | Music fade transitions (fade-out -> swap -> fade-in), sound effect pool, mute |
 
 ## A choice, from click to newspaper
@@ -74,6 +74,6 @@ Endings are checked in a fixed order so a single month cannot produce two result
 | `decision_log` | Every choice taken, by month |
 | `rumors` | Heat-tier newspaper stories |
 | `past_runs` | Archive summary of finished runs |
-| `run_history` | News items for archived runs |
+| `run_history` | Monthly Approval and Treasury snapshots (M0..M12) for the Ending Screen chart |
 
 Deleting a save slot cascades to its log and history. When a run ends, `Game` snapshots the news and history into memory before deleting the slot, because the ending screen still needs them.
