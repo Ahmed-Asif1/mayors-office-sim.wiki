@@ -46,6 +46,8 @@ Loads `assets/sql/seed.sql` through the same code the game uses, then checks:
 - choice text is narrative only (no digits, `$`, `%` or requirement tags),
 - every required or forbidden flag is set by an earlier month,
 - all four Heat rumor tiers can actually be reached,
+- at least 14 timed urgent calls exist (with core urgent calls in Months 2, 4, 6, 8, 10, and 12),
+- trophy gallery icons exist and `getUnlockedEndings()` returns distinct unlocked endings from `past_runs`,
 - the database opens with foreign keys on and the log table is writable.
 
 It exits non-zero on the first broken rule, which is why `build.bat` stops when it fails.

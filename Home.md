@@ -13,7 +13,7 @@ A 12-month political city-management game written in **C++20** with **SFML 3.1.0
 | **Language** | C++20, CMake, Ninja |
 | **Graphics / Audio** | SFML 3.1.0 (static build, vendored) |
 | **Data** | SQLite 3.54.1 (amalgamation, compiled in) |
-| **Content** | 48 events (10 timed Urgent calls), 152 choices, 12 portraits, 8 endings, 3 saves |
+| **Content** | 48 events (16 timed Urgent calls), 152 choices, 12 portraits, 8 endings + Trophy Gallery, 3 saves |
 
 ## Quick start
 
@@ -36,7 +36,7 @@ The SFML libraries and the SQLite source are inside the repository, so there is 
 
 - **Public Approval**, **City Treasury**, your **Personal Cash** and a hidden **Corruption Heat** track drive everything.
 - **Two callers a month** for 12 months, including **timed Urgent crisis calls** (15s countdown), typewriter dialogue, and choices that plant flags to unlock or block later story arcs.
-- **Tax policy slider**, rare **Desk Actions** (Public Rally / Backroom Deal on a 3-month cooldown), a one-time **Emergency Bond**, graceful **Blind Mode**, a 3-icon visual tutorial, live **Crisis Office** and **Breaking Newspaper** art swaps, three saves (`Save 1-3`), a broadsheet newspaper, and an archive of past runs.
+- **Tax policy slider**, rare **Desk Actions** (Public Rally / Backroom Deal on a 3-month cooldown), a one-time **Emergency Bond**, graceful **Blind Mode**, a 3-icon visual tutorial, live **Crisis Office** and **Breaking Newspaper** art swaps, three saves (`Save 1-3`), a broadsheet newspaper, Past Terms Archive, and an **8-Ending Trophy Gallery**.
 - **Eight endings**, from honest re-election to a federal indictment to a flight from the airport.
 
 ## Wiki pages

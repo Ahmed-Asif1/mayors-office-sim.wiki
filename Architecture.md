@@ -20,15 +20,15 @@ The project is split into three layers, and the rule is simple: game rules never
 | `Game.hpp` / `Game.cpp` | Window setup, 60 FPS loop, `update()`, and gameplay actions (calls, end month, endings) |
 | `GameInput.cpp` | Mouse and keyboard input routing for every screen |
 | `GameRender.cpp` | Main menu, HUD, office desk, end-of-month popup, phone call dialogue |
-| `GameRenderOverlays.cpp` | Newspaper, ending screen + performance chart, past-terms archive |
+| `GameRenderOverlays.cpp` | Newspaper (with tier-specific rumor warnings & Storm Watch weather), ending screen + chart, archives & 8-Ending Trophy Gallery |
 | `Layout.hpp` | All named 1280x720 screen rectangles and button positions |
 | `CityState.hpp/.cpp` | The save state plus `meetsRequirements`, `applyChoice`, `advanceMonth`, and the three ending checks |
 | `Constants.hpp` | Every tunable number in one place: stats, taxes, thresholds, paths, hotspots |
-| `Endings.hpp/.cpp` | All 8 ending codes, titles, and epilogue stories |
+| `Endings.hpp/.cpp` | All 8 ending codes, titles, epilogue stories, verdict stamps, and locked trophy hints |
 | `EventModels.hpp` | `EventData`, `ChoiceData`, `NewsEntry`, `RunRecord`, `ScreenState`, `EndingType`, `trimText` |
-| `DatabaseManager.hpp/.cpp` | SQLite connection, `prepare()` + `SqlQuery`, save slots, logs, archives |
+| `DatabaseManager.hpp/.cpp` | SQLite connection, `prepare()` + `SqlQuery`, save slots, logs, archives, and `getUnlockedEndings()` |
 | `UIWidgets.hpp/.cpp` | Shared color palette, `drawText`/`drawWrappedText`, wrapping, fitting, currency formatting, cards, buttons |
-| `AssetManager.hpp/.cpp` | Texture and dual-font cache (Segoe UI sans-serif + 3 editorial serif fonts), simple bordered fallbacks |
+| `AssetManager.hpp/.cpp` | Texture and dual-font cache (Segoe UI sans-serif + 3 editorial serif fonts), plain solid-color fallback boxes |
 | `AudioManager.hpp/.cpp` | Music fade transitions (fade-out -> swap -> fade-in), sound effect pool, mute |
 
 ## A choice, from click to newspaper
@@ -62,7 +62,7 @@ Endings are checked in a fixed order so a single month cannot produce two result
 
 **Text helpers instead of raw `sf::Text`.** SFML does not wrap text, and glyph widths are not uniform. `wrapText` measures real glyphs, `fitTextToWidth` shrinks headings, and the draw helpers keep the same padding on every screen.
 
-**Simple fallback boxes.** `AssetManager` generates a bordered placeholder rectangle if an image file is missing. A typo in a texture key never crashes the game mid-call.
+**Plain fallback boxes.** `AssetManager` builds a plain solid-color box if an image file is missing. A typo in a texture key never crashes the game mid-call.
 
 ## Database tables
 
@@ -73,7 +73,7 @@ Endings are checked in a fixed order so a single month cannot produce two result
 | `save_slots` | The current run: stats, month, tax, flags, queue |
 | `decision_log` | Every choice taken, by month |
 | `rumors` | Heat-tier newspaper stories |
-| `past_runs` | Archive summary of finished runs |
+| `past_runs` | Archive summary of finished runs (also queried with `SELECT DISTINCT ending_code` for the Trophy Gallery) |
 | `run_history` | Monthly Approval and Treasury snapshots (M0..M12) for the Ending Screen chart |
 
 Deleting a save slot cascades to its log and history. When a run ends, `Game` snapshots the news and history into memory before deleting the slot, because the ending screen still needs them.

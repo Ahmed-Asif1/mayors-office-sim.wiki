@@ -92,7 +92,7 @@ build\SeedCheck.exe --no-pause
 
 ## Portraits
 
-`portrait_key` is the file name without `.png` inside `assets/textures/` (`treasurer`, `editor`, `judge`, `mob_boss`, `developer`, and so on — 12 portraits total). Unknown keys fall back to a simple bordered placeholder box, so a typo never crashes the game, but it will look odd.
+`portrait_key` is the file name without `.png` inside `assets/textures/` (`treasurer`, `editor`, `judge`, `mob_boss`, `developer`, and so on — 12 portraits total). Unknown keys fall back to a plain solid-color box, so a typo never crashes the game, but it will look odd.
 
 ## Balance testing
 

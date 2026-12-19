@@ -11,7 +11,7 @@ You have 12 months in office. Two callers reach your desk every month, and whate
 | **Personal Cash** ($) | Your private account. Starts at $5,000. | Does not end a run, but $120,000 unlocks **Flee Country**. |
 | **Corruption Heat** (0-100, hidden) | Federal attention. Never shown as a number. | `85` or more triggers the Dawn Raid ending. |
 
-Heat is shown indirectly: red **BREAKING!** stories appear in the newspaper at Heat `20`, `40`, `60` and `75` (swapping the desk newspaper to a red-banner breaking edition), and the office art and music shift into crisis mode at Heat `60`, Approval `<= 20%`, Treasury `<= $25,000`, or Month `10`.
+Heat is shown indirectly: red **BREAKING!** stories appear in the newspaper at Heat `20`, `40`, `60` and `75` with tier-specific warnings (swapping the desk newspaper to a red-banner breaking edition), and the office art, newspaper masthead (`Weather: Storm Watch`), and music shift into crisis mode at Heat `60`, Approval `<= 20%`, Treasury `<= $25,000`, or Month `10`.
 
 ## The tax slider
 
@@ -40,7 +40,11 @@ Once every 3 months, you can use one optional move right from the desk blotter:
 
 ## Timed Urgent Calls
 
-High-stakes crisis calls (10 events, including Federal Prosecutor and Council Speaker calls) ring with a crimson **URGENT** badge and a live **15-second countdown bar**. Hesitating until time runs out closes the call with a `-5%` Approval penalty.
+High-stakes crisis calls (**16 events**, including guaranteed core urgent calls in Months 2, 4, 6, 8, 10, and 12) ring with a crimson **URGENT** badge and a live **15-second countdown bar**. Freezing until time runs out prints a front-page scandal (`MAYOR FREEZES ON LIVE CRISIS LINE`), costs `-5%` Approval, and adds `+3` hidden Heat.
+
+## Archives & 8-Ending Trophy Gallery
+
+Open **Archives** from the Main Menu or Ending Screen to switch between **Past Terms** (your finished runs with full stats) and **Trophies (X/8)**. Unlocked endings show a gold civic trophy you can click to re-read its front page and artwork; locked endings display a one-line hint of how to reach them.
 
 ## Controls
 
