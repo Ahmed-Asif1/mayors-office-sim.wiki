@@ -21,7 +21,7 @@ The script does four things:
 3. Copies the runtime codec DLLs (freetype, FLAC, vorbis, ogg, harfbuzz, and the MinGW runtime) next to the executables.
 4. Runs `SeedCheck.exe --no-pause` and `SimBot.exe --no-pause`, and stops if either one fails.
 
-The build uses `CMAKE_CXX_STANDARD 20` with `-Wall -Wextra` on the C++ sources only (and exports `build/compile_commands.json` so IDEs detect C++20 automatically); the SQLite amalgamation is compiled without those warnings.
+The build uses `CMAKE_CXX_STANDARD 20` with `-Wall -Wextra` on the C++ sources only (and exports `build/compile_commands.json` so IDEs detect C++20 automatically); the embedded SQLite C source is compiled without those warnings.
 
 ## Run
 

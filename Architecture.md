@@ -54,7 +54,7 @@ Endings are checked in a fixed order so a single month cannot produce two result
 
 **No SFML in `CityState`.** The moment the rules include `<SFML/...>`, the test tools need a display. Keeping them apart is what makes the 10,000-run simulator possible, and it makes the viva explanation simpler: rules in, results out.
 
-**`ON CONFLICT DO UPDATE` instead of `INSERT OR REPLACE`.** Replace deletes the existing row first. The save slot owns its decision log and run history with cascading deletes, so replacing the slot would silently erase the run's history. The upsert updates the row in place and appends the log entry in the same transaction.
+**`ON CONFLICT DO UPDATE` instead of `INSERT OR REPLACE`.** Replace deletes the existing row first. The save slot owns its decision log and run history with cascading deletes, so replacing the slot would silently erase the run's history. `ON CONFLICT DO UPDATE` edits the row in place and appends the log entry in the same transaction.
 
 **RAII around SQLite.** `DatabaseManager` closes the connection in its destructor and uses a small guard object to finalise every prepared statement. Opening a newspaper, closing it, and opening it again therefore cannot leak statements.
 

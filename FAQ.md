@@ -19,7 +19,7 @@ The story is data, not code: 48 events, 152 choices, gates, flags and newspaper 
 
 ## 5. Why `ON CONFLICT DO UPDATE` and not `INSERT OR REPLACE`?
 
-Replace deletes the row first. `save_slots` owns `decision_log` and `run_history` through cascading foreign keys, so replacing the slot would delete the entire log of the run being saved. The upsert updates the slot in place and appends the log entry in one transaction.
+Replace deletes the row first. `save_slots` owns `decision_log` and `run_history` through cascading foreign keys, so replacing the slot would delete the entire log of the run being saved. `ON CONFLICT DO UPDATE` edits the slot in place and appends the log entry in one transaction.
 
 ## 6. How does saving work?
 
@@ -37,7 +37,7 @@ Priority matters because a single click could otherwise satisfy two conditions.
 
 ## 8. What is Corruption Heat and how is it shown?
 
-A hidden 0-100 value that most shady choices raise. The player never sees the number, only the consequences: red **BREAKING!** stories appear at 20, 40, 60 and 75, the crisis music starts at 60 or Month 10, and 85 triggers the Dawn Raid. `checkAndLogHeatRumors` in `Game.cpp` handles the newspaper side.
+A hidden 0-100 value that most shady choices raise. The player never sees the number, only the consequences: red **BREAKING!** stories appear at 20, 40, 60 and 75, the crisis music starts at 60 or Month 10, and 85 triggers the Federal Raid. `checkAndLogHeatRumors` in `Game.cpp` handles the newspaper side.
 
 ## 9. How does the window scale without breaking clicks?
 

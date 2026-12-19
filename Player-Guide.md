@@ -9,7 +9,7 @@ You have 12 months in office. Two callers reach your desk every month, and whate
 | **Public Approval** (0-100%) | Voter trust. It also multiplies monthly tax income. | `0%` at any point is an early recall. |
 | **City Treasury** ($) | Pays the $8,000 monthly upkeep, plus $3,000/mo if you took the Emergency Bond. | `$0` or below is municipal default. |
 | **Personal Cash** ($) | Your private account. Starts at $5,000. | Does not end a run, but $120,000 unlocks **Flee Country**. |
-| **Corruption Heat** (0-100, hidden) | Federal attention. Never shown as a number. | `85` or more triggers the Dawn Raid ending. |
+| **Corruption Heat** (0-100, hidden) | Federal attention. Never shown as a number. | `85` or more triggers the Federal Raid ending. |
 
 Heat is shown indirectly: red **BREAKING!** stories appear in the newspaper at Heat `20`, `40`, `60` and `75` with tier-specific warnings (swapping the desk newspaper to a red-banner breaking edition), and the office art, newspaper masthead (`Weather: Storm Watch`), and music shift into crisis mode at Heat `60`, Approval `<= 20%`, Treasury `<= $25,000`, or Month `10`.
 
@@ -73,12 +73,12 @@ Open **Archives** from the Main Menu or Ending Screen to switch between **Past T
 | :--- | :--- |
 | Municipal Default | Treasury reaches `$0` or below |
 | Recalled Early | Approval reaches `0%` before Month 12 ends |
-| Dawn Raid | Heat reaches `85` |
-| Midnight Flight | Click **Flee Country** with Personal `>= $120,000` and Heat `< 75` |
-| Intercepted on the Tarmac | Click **Flee Country** with Personal `>= $120,000` and Heat `>= 75` |
-| Landslide Mandate | Finish Month 12 with Approval `>= 55%` and Heat `< 40` |
-| The Velvet Machine | Finish Month 12 with Approval `>= 55%` and Heat `>= 40` |
-| Concession Speech | Finish Month 12 with Approval `< 55%` |
+| Federal Raid | Heat reaches `85` |
+| Airport Escape | Click **Flee Country** with Personal `>= $120,000` and Heat `< 75` |
+| Caught Fleeing | Click **Flee Country** with Personal `>= $120,000` and Heat `>= 75` |
+| Honest Re-Election | Finish Month 12 with Approval `>= 55%` and Heat `< 40` |
+| Corrupt Re-Election | Finish Month 12 with Approval `>= 55%` and Heat `>= 40` |
+| Voted Out | Finish Month 12 with Approval `< 55%` |
 
 When two conditions overlap, the game checks in a fixed order: bankruptcy, then early recall, then the federal case, then the player's flight, then the election.
 

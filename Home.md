@@ -12,7 +12,7 @@ A 12-month political city-management game written in **C++20** with **SFML 3.1.0
 | **Course** | Fundamentals of Computer Programming (CS-110), NUST |
 | **Language** | C++20, CMake, Ninja |
 | **Graphics / Audio** | SFML 3.1.0 (static build, vendored) |
-| **Data** | SQLite 3.54.1 (amalgamation, compiled in) |
+| **Data** | SQLite 3.54.1 (embedded C source, compiled in) |
 | **Content** | 48 events (16 timed Urgent calls), 152 choices, 12 portraits, 8 endings + Trophy Gallery, 3 saves |
 
 ## Quick start
@@ -56,6 +56,6 @@ Mayor Game/
   tests/            SeedCheck and SimBot
   assets/sql/       schema.sql and seed.sql
   assets/           fonts, textures, audio
-  third_party/      sqlite3 amalgamation + static SFML 3.1.0
+  third_party/      embedded sqlite3 source + static SFML 3.1.0
   build.bat         configure, build, copy DLLs
 ```
