@@ -4,14 +4,16 @@
 
 A 12-month political city-management game written in **C++20** with **SFML 3.1.0** and an embedded **SQLite 3.54.1** database. You sit in City Hall, take two phone calls a month, sign directives, and find out what the city thinks in the next morning's paper.
 
+![Mayor's Office Desk](https://raw.githubusercontent.com/Ahmed-Asif1/mayors-office-sim/main/docs/screenshots/office-desk.png)
+
 | | |
 | :--- | :--- |
 | **Author** | Muhammad Ahmed (CMS 588722, BSCS16-B) |
 | **Course** | Fundamentals of Computer Programming (CS-110), NUST |
 | **Language** | C++20, CMake, Ninja |
 | **Graphics / Audio** | SFML 3.1.0 (static build, vendored) |
-| **Data** | SQLite 3.54.1 (amalgamation, compiled in) |
-| **Content** | 48 events (10 timed Urgent calls), 152 choices, 12 portraits, 8 endings, 3 saves |
+| **Data** | SQLite 3.54.1 (embedded C source, compiled in) |
+| **Content** | 48 events (16 timed Urgent calls), 152 choices, 12 portraits, 8 endings + Trophy Gallery, 3 saves |
 
 ## Quick start
 
@@ -33,8 +35,8 @@ The SFML libraries and the SQLite source are inside the repository, so there is 
 ## What the game is
 
 - **Public Approval**, **City Treasury**, your **Personal Cash** and a hidden **Corruption Heat** track drive everything.
-- **Two callers a month** for 12 months, with choices that plant flags and unlock or block later story arcs.
-- **Tax policy slider**, a one-time **Emergency Bond**, a **Blind Mode** that hides stat previews, three save slots, a newspaper, and an archive of past runs.
+- **Two callers a month** for 12 months, including **timed Urgent crisis calls** (15s countdown), typewriter dialogue, and choices that plant flags to unlock or block later story arcs.
+- **Tactile Brass Tax Regulator** and an **Executive Orders** manila folder (Public Rally / Backroom Deal on a 3-month cooldown, plus Emergency Bond and Midnight Charter once unlocked), **Blind Mode**, a 3-step Mayor's Briefing guide, live **Crisis Office** and **Breaking Newspaper** art swaps, three save slots (`Slot 1-3`), a broadsheet newspaper, Past Terms Archive, and an **8-Ending Trophy Gallery**.
 - **Eight endings**, from honest re-election to a federal indictment to a flight from the airport.
 
 ## Wiki pages
@@ -43,7 +45,7 @@ The SFML libraries and the SQLite source are inside the repository, so there is 
 - [[Modding Guide]] - add your own events and choices by editing SQL only.
 - [[Architecture]] - how the rules, database and presentation layers fit together.
 - [[Building and Testing]] - exact build commands, the test tools and CI.
-- [[Viva Notes]] - short answers to the questions most likely to come up.
+- [[FAQ]] - short answers to the questions most likely to come up.
 
 ## Repository layout
 
@@ -54,7 +56,7 @@ Mayor Game/
   tests/            SeedCheck and SimBot
   assets/sql/       schema.sql and seed.sql
   assets/           fonts, textures, audio
-  third_party/      sqlite3 amalgamation + static SFML 3.1.0
+  third_party/      embedded sqlite3 source + static SFML 3.1.0
   build.bat         configure, build, copy DLLs
 ```
 
@@ -71,13 +73,13 @@ You have 12 months in office. Two callers reach your desk every month, and whate
 | **Public Approval** (0-100%) | Voter trust. It also multiplies monthly tax income. | `0%` at any point is an early recall. |
 | **City Treasury** ($) | Pays the $8,000 monthly upkeep, plus $3,000/mo if you took the Emergency Bond. | `$0` or below is municipal default. |
 | **Personal Cash** ($) | Your private account. Starts at $5,000. | Does not end a run, but $120,000 unlocks **Flee Country**. |
-| **Corruption Heat** (0-100, hidden) | Federal attention. Never shown as a number. | `85` or more triggers the Dawn Raid ending. |
+| **Corruption Heat** (0-100, hidden) | Federal attention. Never shown as a number. | `85` or more triggers the Federal Raid ending. |
 
-Heat is shown indirectly: red **BREAKING!** stories appear in the newspaper at Heat `20`, `40`, `60` and `75`, and the music switches to the crisis theme at Heat `60` or from Month `10`.
+Heat is shown indirectly: red **BREAKING!** stories appear in the newspaper at Heat `20`, `40`, `60` and `75` with tier-specific warnings (swapping the desk newspaper to a red-banner breaking edition), and the office art, newspaper masthead (`Weather: Storm Watch`), and music shift into crisis mode at Heat `60`, Approval `<= 20%`, Treasury `<= $25,000`, or Month `10`.
 
-## The tax slider
+## The brass tax regulator
 
-Tax policy has five notches. Income is calculated as `Approval x multiplier`, where the multipliers are 60, 80, 100, 140 and 180 dollars per approval point.
+Tax policy sits right on the mahogany desk as a five-notch brass lever. Hover any notch to preview your monthly net budget before clicking. Income is calculated as `Approval x multiplier`, where the multipliers are 60, 80, 100, 140 and 180 dollars per approval point.
 
 | Notch | Monthly Approval |
 | :--- | :--- |
@@ -93,19 +95,38 @@ Low taxes cost you money and buy goodwill. Austerity does the opposite. The sett
 
 Available once, when Treasury drops under $20,000. It adds $45,000 immediately, costs 8% Approval, and adds $3,000 to every month's upkeep from then on. It is a way out of a bad month, not a strategy.
 
+## Executive Orders Folder (`O`)
+
+Click the manila folder on your desk (or press `O`) to open the **Executive Orders** dossier. It holds two optional moves on a shared 3-month cooldown, plus your two emergency options:
+
+- **Public Rally:** Spend `$15,000` Treasury to gain `+6%` Approval.
+- **Backroom Deal:** Pocket `+$12,000` Personal Cash at the cost of `-3%` Approval and `+10` hidden Heat.
+- **Emergency Bond** and **Midnight Charter (Flee):** Shown with their unlock requirements (`Treasury < $20k` / `Personal >= $120k`) and active both inside the folder and on the bottom desk lip once unlocked.
+
+## Timed Urgent Calls
+
+High-stakes crisis calls (**16 events**, including guaranteed core urgent calls in Months 2, 4, 6, 8, 10, and 12) ring with a crimson **URGENT** badge and a live **15-second countdown bar**. Freezing until time runs out prints a front-page scandal (`MAYOR FREEZES ON LIVE CRISIS LINE`), costs `-5%` Approval, and adds `+3` hidden Heat.
+
+## Archives & 8-Ending Trophy Gallery
+
+Open **Archives** from the Main Menu or Ending Screen to switch between **Past Terms** (your finished runs with full stats) and **Trophies (X/8)**. Unlocked endings show a gold civic trophy you can click to re-read its front page and artwork; locked endings display a one-line hint of how to reach them.
+
 ## Controls
 
 | Screen | Input | Action |
 | :--- | :--- | :--- |
 | Any | `F11` or `Alt+Enter` | Fullscreen / windowed |
-| Gameplay | `M` | Mute music and effects (not while typing a name) |
-| Main menu | Type, `Backspace`, click | Name, Save 1-3, Resume / New Game / Play, How to Play, Blind Mode, Archives |
+| Gameplay | `M` or click `Mute` in HUD | Mute music and effects (not while typing a name) |
+| Main menu | Type, `Backspace`, click | Name, Slot 1-3, Resume / New Game / Play, How to Play, Blind Mode, Archives |
+| Office hub | Click `?` or press `?` / `F1` | Open the Mayor's Briefing guide (`Space`, `Enter`, or `Esc` to close) |
 | Office hub | `P` or `C`, or click the phone | Answer the next call |
+| Office hub | `Left` / `Right`, `[` / `]`, or click a notch | Slide the brass tax regulator |
+| Office hub | `O`, or click the Orders folder | Open the **Executive Orders** dossier (Rally, Deal, Bond, Charter) |
 | Office hub | `N`, or click the newspaper | Open the Chronicle |
-| Office hub | `Left` / `Right`, `[` / `]`, or click a notch | Change tax policy |
 | Office hub | `Space` / `Enter`, or click End Month | Settle the month |
-| Office hub | Click **Emergency Bond** / **Flee Country** | Bailout or escape, when unlocked |
+| Office hub | Click **Emergency Bond** / **Flee Country** | Appears on the bottom lip (and inside Orders) once unlocked |
 | Settlement modal | Click, `Space`, `Enter`, `Esc` | Start the next month |
+| Call screen | Click / `Space` while typing | Skip typewriter reveal instantly |
 | Call screen | Click a card, or `1`-`4` | Sign that directive |
 | Call screen | `H` or click the button | Toggle Blind Mode |
 | Newspaper / Archives | `Left` / `Right`, `Esc` | Flip pages, close |
@@ -117,12 +138,12 @@ Available once, when Treasury drops under $20,000. It adds $45,000 immediately, 
 | :--- | :--- |
 | Municipal Default | Treasury reaches `$0` or below |
 | Recalled Early | Approval reaches `0%` before Month 12 ends |
-| Dawn Raid | Heat reaches `85` |
-| Midnight Flight | Click **Flee Country** with Personal `>= $120,000` and Heat `< 75` |
-| Intercepted on the Tarmac | Click **Flee Country** with Personal `>= $120,000` and Heat `>= 75` |
-| Landslide Mandate | Finish Month 12 with Approval `>= 55%` and Heat `< 40` |
-| The Velvet Machine | Finish Month 12 with Approval `>= 55%` and Heat `>= 40` |
-| Concession Speech | Finish Month 12 with Approval `< 55%` |
+| Federal Raid | Heat reaches `85` |
+| Airport Escape | Click **Flee Country** with Personal `>= $120,000` and Heat `< 75` |
+| Caught Fleeing | Click **Flee Country** with Personal `>= $120,000` and Heat `>= 75` |
+| Honest Re-Election | Finish Month 12 with Approval `>= 55%` and Heat `< 40` |
+| Corrupt Re-Election (*Crooked Mayor Keeps City Hall*) | Finish Month 12 with Approval `>= 55%` and Heat `>= 40` |
+| Voted Out | Finish Month 12 with Approval `< 55%` |
 
 When two conditions overlap, the game checks in a fixed order: bankruptcy, then early recall, then the federal case, then the player's flight, then the election.
 
@@ -229,7 +250,7 @@ build\SeedCheck.exe --no-pause
 
 ## Portraits
 
-`portrait_key` is the file name without `.png` inside `assets/textures/` (`treasurer`, `editor`, `judge`, `mob_boss`, `developer`, and so on — 12 portraits total). Unknown keys fall back to a simple bordered placeholder box, so a typo never crashes the game, but it will look odd.
+`portrait_key` is the file name without `.png` inside `assets/textures/` (`treasurer`, `editor`, `judge`, `mob_boss`, `developer`, and so on — 12 portraits total). Unknown keys fall back to a plain solid-color box, so a typo never crashes the game, but it will look odd.
 
 ## Balance testing
 
@@ -262,16 +283,16 @@ The project is split into three layers, and the rule is simple: game rules never
 | `main.cpp` | Sets DPI awareness, finds the executable folder, opens the window, calls `Game::run()` |
 | `Game.hpp` / `Game.cpp` | Window setup, 60 FPS loop, `update()`, and gameplay actions (calls, end month, endings) |
 | `GameInput.cpp` | Mouse and keyboard input routing for every screen |
-| `GameRender.cpp` | Main menu, HUD, office desk, end-of-month popup, phone call dialogue |
-| `GameRenderOverlays.cpp` | Newspaper, ending screen + performance chart, past-terms archive |
+| `GameRender.cpp` | Main menu, Editorial Noir HUD ribbon, 4 desk props (Phone, Brass Tax Regulator, Executive Orders folder, Newspaper), Orders dossier, end-of-month ledger, Mayor's Briefing, phone call dialogue |
+| `GameRenderOverlays.cpp` | Newspaper (with tier-specific rumor warnings & Storm Watch weather), ending screen + chart, archives & 8-Ending Trophy Gallery |
 | `Layout.hpp` | All named 1280x720 screen rectangles and button positions |
 | `CityState.hpp/.cpp` | The save state plus `meetsRequirements`, `applyChoice`, `advanceMonth`, and the three ending checks |
 | `Constants.hpp` | Every tunable number in one place: stats, taxes, thresholds, paths, hotspots |
-| `Endings.hpp/.cpp` | All 8 ending codes, titles, and epilogue stories |
+| `Endings.hpp/.cpp` | All 8 ending codes, titles, epilogue stories, verdict stamps, and locked trophy hints |
 | `EventModels.hpp` | `EventData`, `ChoiceData`, `NewsEntry`, `RunRecord`, `ScreenState`, `EndingType`, `trimText` |
-| `DatabaseManager.hpp/.cpp` | SQLite connection, `prepare()` + `SqlQuery`, save slots, logs, archives |
+| `DatabaseManager.hpp/.cpp` | SQLite connection, `prepare()` + `SqlQuery`, save slots, logs, archives, and `getUnlockedEndings()` |
 | `UIWidgets.hpp/.cpp` | Shared color palette, `drawText`/`drawWrappedText`, wrapping, fitting, currency formatting, cards, buttons |
-| `AssetManager.hpp/.cpp` | Texture and 3 newspaper serif font cache, simple bordered fallbacks |
+| `AssetManager.hpp/.cpp` | Texture and dual-font cache (Segoe UI sans-serif + 3 editorial serif fonts), plain solid-color fallback boxes |
 | `AudioManager.hpp/.cpp` | Music fade transitions (fade-out -> swap -> fade-in), sound effect pool, mute |
 
 ## A choice, from click to newspaper
@@ -297,7 +318,7 @@ Endings are checked in a fixed order so a single month cannot produce two result
 
 **No SFML in `CityState`.** The moment the rules include `<SFML/...>`, the test tools need a display. Keeping them apart is what makes the 10,000-run simulator possible, and it makes the viva explanation simpler: rules in, results out.
 
-**`ON CONFLICT DO UPDATE` instead of `INSERT OR REPLACE`.** Replace deletes the existing row first. The save slot owns its decision log and run history with cascading deletes, so replacing the slot would silently erase the run's history. The upsert updates the row in place and appends the log entry in the same transaction.
+**`ON CONFLICT DO UPDATE` instead of `INSERT OR REPLACE`.** Replace deletes the existing row first. The save slot owns its decision log and run history with cascading deletes, so replacing the slot would silently erase the run's history. `ON CONFLICT DO UPDATE` edits the row in place and appends the log entry in the same transaction.
 
 **RAII around SQLite.** `DatabaseManager` closes the connection in its destructor and uses a small guard object to finalise every prepared statement. Opening a newspaper, closing it, and opening it again therefore cannot leak statements.
 
@@ -305,7 +326,7 @@ Endings are checked in a fixed order so a single month cannot produce two result
 
 **Text helpers instead of raw `sf::Text`.** SFML does not wrap text, and glyph widths are not uniform. `wrapText` measures real glyphs, `fitTextToWidth` shrinks headings, and the draw helpers keep the same padding on every screen.
 
-**Simple fallback boxes.** `AssetManager` generates a bordered placeholder rectangle if an image file is missing. A typo in a texture key never crashes the game mid-call.
+**Plain fallback boxes.** `AssetManager` builds a plain solid-color box if an image file is missing. A typo in a texture key never crashes the game mid-call.
 
 ## Database tables
 
@@ -316,7 +337,7 @@ Endings are checked in a fixed order so a single month cannot produce two result
 | `save_slots` | The current run: stats, month, tax, flags, queue |
 | `decision_log` | Every choice taken, by month |
 | `rumors` | Heat-tier newspaper stories |
-| `past_runs` | Archive summary of finished runs |
+| `past_runs` | Archive summary of finished runs (also queried with `SELECT DISTINCT ending_code` for the Trophy Gallery) |
 | `run_history` | Monthly Approval and Treasury snapshots (M0..M12) for the Ending Screen chart |
 
 Deleting a save slot cascades to its log and history. When a run ends, `Game` snapshots the news and history into memory before deleting the slot, because the ending screen still needs them.
@@ -346,7 +367,7 @@ The script does four things:
 3. Copies the runtime codec DLLs (freetype, FLAC, vorbis, ogg, harfbuzz, and the MinGW runtime) next to the executables.
 4. Runs `SeedCheck.exe --no-pause` and `SimBot.exe --no-pause`, and stops if either one fails.
 
-The build uses `CMAKE_CXX_STANDARD 20` with `-Wall -Wextra` on the C++ sources only (and exports `build/compile_commands.json` so IDEs detect C++20 automatically); the SQLite amalgamation is compiled without those warnings.
+The build uses `CMAKE_CXX_STANDARD 20` with `-Wall -Wextra` on the C++ sources only (and exports `build/compile_commands.json` so IDEs detect C++20 automatically); the embedded SQLite C source is compiled without those warnings.
 
 ## Run
 
@@ -371,6 +392,8 @@ Loads `assets/sql/seed.sql` through the same code the game uses, then checks:
 - choice text is narrative only (no digits, `$`, `%` or requirement tags),
 - every required or forbidden flag is set by an earlier month,
 - all four Heat rumor tiers can actually be reached,
+- at least 14 timed urgent calls exist (with core urgent calls in Months 2, 4, 6, 8, 10, and 12),
+- trophy gallery icons exist and `getUnlockedEndings()` returns distinct unlocked endings from `past_runs`,
 - the database opens with foreign keys on and the log table is writable.
 
 It exits non-zero on the first broken rule, which is why `build.bat` stops when it fails.
@@ -410,8 +433,7 @@ Saves live in `build\mayors_office.db`. Deleting that file removes all three slo
 
 ---
 
-# Viva Notes
-
+# Frequently Asked Questions
 Short answers to the questions that usually come up. Each one points at the file where the answer lives.
 
 ## 1. Why SQLite for a course project?
@@ -432,7 +454,7 @@ The story is data, not code: 48 events, 152 choices, gates, flags and newspaper 
 
 ## 5. Why `ON CONFLICT DO UPDATE` and not `INSERT OR REPLACE`?
 
-Replace deletes the row first. `save_slots` owns `decision_log` and `run_history` through cascading foreign keys, so replacing the slot would delete the entire log of the run being saved. The upsert updates the slot in place and appends the log entry in one transaction.
+Replace deletes the row first. `save_slots` owns `decision_log` and `run_history` through cascading foreign keys, so replacing the slot would delete the entire log of the run being saved. `ON CONFLICT DO UPDATE` edits the slot in place and appends the log entry in one transaction.
 
 ## 6. How does saving work?
 
@@ -450,7 +472,7 @@ Priority matters because a single click could otherwise satisfy two conditions.
 
 ## 8. What is Corruption Heat and how is it shown?
 
-A hidden 0-100 value that most shady choices raise. The player never sees the number, only the consequences: red **BREAKING!** stories appear at 20, 40, 60 and 75, the crisis music starts at 60 or Month 10, and 85 triggers the Dawn Raid. `checkAndLogHeatRumors` in `Game.cpp` handles the newspaper side.
+A hidden 0-100 value that most shady choices raise. The player never sees the number, only the consequences: red **BREAKING!** stories appear at 20, 40, 60 and 75, the crisis music starts at 60 or Month 10, and 85 triggers the Federal Raid. `checkAndLogHeatRumors` in `Game.cpp` handles the newspaper side.
 
 ## 9. How does the window scale without breaking clicks?
 
@@ -479,4 +501,3 @@ It removes `std::` noise from implementation files without leaking names into he
 ## 15. What would you add next?
 
 More events and longer arcs are the cheapest wins, since the data layer already supports flags and gates. After that: a proper settings file for volume and window size, and a small event editor on top of the same SQL schema.
-

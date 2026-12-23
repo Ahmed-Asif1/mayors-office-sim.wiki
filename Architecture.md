@@ -19,7 +19,7 @@ The project is split into three layers, and the rule is simple: game rules never
 | `main.cpp` | Sets DPI awareness, finds the executable folder, opens the window, calls `Game::run()` |
 | `Game.hpp` / `Game.cpp` | Window setup, 60 FPS loop, `update()`, and gameplay actions (calls, end month, endings) |
 | `GameInput.cpp` | Mouse and keyboard input routing for every screen |
-| `GameRender.cpp` | Main menu, HUD, office desk, end-of-month popup, phone call dialogue |
+| `GameRender.cpp` | Main menu, Editorial Noir HUD ribbon, 4 desk props (Phone, Brass Tax Regulator, Executive Orders folder, Newspaper), Orders dossier, end-of-month ledger, Mayor's Briefing, phone call dialogue |
 | `GameRenderOverlays.cpp` | Newspaper (with tier-specific rumor warnings & Storm Watch weather), ending screen + chart, archives & 8-Ending Trophy Gallery |
 | `Layout.hpp` | All named 1280x720 screen rectangles and button positions |
 | `CityState.hpp/.cpp` | The save state plus `meetsRequirements`, `applyChoice`, `advanceMonth`, and the three ending checks |

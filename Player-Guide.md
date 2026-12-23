@@ -13,9 +13,9 @@ You have 12 months in office. Two callers reach your desk every month, and whate
 
 Heat is shown indirectly: red **BREAKING!** stories appear in the newspaper at Heat `20`, `40`, `60` and `75` with tier-specific warnings (swapping the desk newspaper to a red-banner breaking edition), and the office art, newspaper masthead (`Weather: Storm Watch`), and music shift into crisis mode at Heat `60`, Approval `<= 20%`, Treasury `<= $25,000`, or Month `10`.
 
-## The tax slider
+## The brass tax regulator
 
-Tax policy has five notches. Income is calculated as `Approval x multiplier`, where the multipliers are 60, 80, 100, 140 and 180 dollars per approval point.
+Tax policy sits right on the mahogany desk as a five-notch brass lever. Hover any notch to preview your monthly net budget before clicking. Income is calculated as `Approval x multiplier`, where the multipliers are 60, 80, 100, 140 and 180 dollars per approval point.
 
 | Notch | Monthly Approval |
 | :--- | :--- |
@@ -31,12 +31,13 @@ Low taxes cost you money and buy goodwill. Austerity does the opposite. The sett
 
 Available once, when Treasury drops under $20,000. It adds $45,000 immediately, costs 8% Approval, and adds $3,000 to every month's upkeep from then on. It is a way out of a bad month, not a strategy.
 
-## Strategic Desk Actions (3-Month Cooldown)
+## Executive Orders Folder (`O`)
 
-Once every 3 months, you can use one optional move right from the desk blotter:
+Click the manila folder on your desk (or press `O`) to open the **Executive Orders** dossier. It holds two optional moves on a shared 3-month cooldown, plus your two emergency options:
 
 - **Public Rally:** Spend `$15,000` Treasury to gain `+6%` Approval.
 - **Backroom Deal:** Pocket `+$12,000` Personal Cash at the cost of `-3%` Approval and `+10` hidden Heat.
+- **Emergency Bond** and **Midnight Charter (Flee):** Shown with their unlock requirements (`Treasury < $20k` / `Personal >= $120k`) and active both inside the folder and on the bottom desk lip once unlocked.
 
 ## Timed Urgent Calls
 
@@ -51,15 +52,15 @@ Open **Archives** from the Main Menu or Ending Screen to switch between **Past T
 | Screen | Input | Action |
 | :--- | :--- | :--- |
 | Any | `F11` or `Alt+Enter` | Fullscreen / windowed |
-| Gameplay | `M` | Mute music and effects (not while typing a name) |
-| Main menu | Type, `Backspace`, click | Name, Save 1-3, Resume / New Game / Play, How to Play, Blind Mode, Archives |
-| Office hub | Click `?` or press `?` / `F1` | Open the 3-icon visual How to Play card (`Space`, `Enter`, or `Esc` to close) |
+| Gameplay | `M` or click `Mute` in HUD | Mute music and effects (not while typing a name) |
+| Main menu | Type, `Backspace`, click | Name, Slot 1-3, Resume / New Game / Play, How to Play, Blind Mode, Archives |
+| Office hub | Click `?` or press `?` / `F1` | Open the Mayor's Briefing guide (`Space`, `Enter`, or `Esc` to close) |
 | Office hub | `P` or `C`, or click the phone | Answer the next call |
+| Office hub | `Left` / `Right`, `[` / `]`, or click a notch | Slide the brass tax regulator |
+| Office hub | `O`, or click the Orders folder | Open the **Executive Orders** dossier (Rally, Deal, Bond, Charter) |
 | Office hub | `N`, or click the newspaper | Open the Chronicle |
-| Office hub | `Left` / `Right`, `[` / `]`, or click a notch | Change tax policy |
-| Office hub | Click **Public Rally** / **Backroom Deal** | Optional strategic move (3-month cooldown) |
 | Office hub | `Space` / `Enter`, or click End Month | Settle the month |
-| Office hub | Click **Emergency Bond** / **Flee Country** | Appears only when unlocked (`Treasury < $20k` / `Personal >= $120k`) |
+| Office hub | Click **Emergency Bond** / **Flee Country** | Appears on the bottom lip (and inside Orders) once unlocked |
 | Settlement modal | Click, `Space`, `Enter`, `Esc` | Start the next month |
 | Call screen | Click / `Space` while typing | Skip typewriter reveal instantly |
 | Call screen | Click a card, or `1`-`4` | Sign that directive |
@@ -77,7 +78,7 @@ Open **Archives** from the Main Menu or Ending Screen to switch between **Past T
 | Airport Escape | Click **Flee Country** with Personal `>= $120,000` and Heat `< 75` |
 | Caught Fleeing | Click **Flee Country** with Personal `>= $120,000` and Heat `>= 75` |
 | Honest Re-Election | Finish Month 12 with Approval `>= 55%` and Heat `< 40` |
-| Corrupt Re-Election | Finish Month 12 with Approval `>= 55%` and Heat `>= 40` |
+| Corrupt Re-Election (*Crooked Mayor Keeps City Hall*) | Finish Month 12 with Approval `>= 55%` and Heat `>= 40` |
 | Voted Out | Finish Month 12 with Approval `< 55%` |
 
 When two conditions overlap, the game checks in a fixed order: bankruptcy, then early recall, then the federal case, then the player's flight, then the election.
