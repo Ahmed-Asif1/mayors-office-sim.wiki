@@ -17,17 +17,17 @@ The project is split into three layers, and the rule is simple: game rules never
 | File | Responsibility |
 | :--- | :--- |
 | `main.cpp` | Sets DPI awareness, finds the executable folder, opens the window, calls `Game::run()` |
-| `Game.hpp` / `Game.cpp` | Window setup, 60 FPS loop, `update()`, and gameplay actions (calls, end month, endings) |
+| `Game.hpp` / `Game.cpp` | Window setup (including borderless fullscreen), 60 FPS loop, `update()`, desk headline toasts, and gameplay actions (calls, end month, endings) |
 | `GameInput.cpp` | Mouse and keyboard input routing for every screen |
-| `GameRender.cpp` | Main menu, Editorial Noir HUD ribbon, 4 desk props (Phone, Brass Tax Regulator, Executive Orders folder, Newspaper), Orders dossier, end-of-month ledger, Mayor's Briefing, phone call dialogue |
-| `GameRenderOverlays.cpp` | Newspaper (with tier-specific rumor warnings & Storm Watch weather), ending screen + chart, archives & 8-Ending Trophy Gallery |
+| `GameRender.cpp` | Main menu, Editorial Noir HUD ribbon, 4 desk props (Phone, Brass Tax Regulator, Executive Orders folder, Newspaper), desk headline toasts, Orders dossier, end-of-month ledger, Mayor's Briefing, phone call dialogue |
+| `GameRenderOverlays.cpp` | Newspaper (with tier-specific rumor warnings & Storm Watch weather), contextual ending screen + chart, verdict-stamped Past Terms career ledger & clickable 8-Ending Trophy Gallery |
 | `Layout.hpp` | All named 1280x720 screen rectangles and button positions |
 | `CityState.hpp/.cpp` | The save state plus `meetsRequirements`, `applyChoice`, `advanceMonth`, and the three ending checks |
 | `Constants.hpp` | Every tunable number in one place: stats, taxes, thresholds, paths, hotspots |
-| `Endings.hpp/.cpp` | All 8 ending codes, titles, epilogue stories, verdict stamps, and locked trophy hints |
+| `Endings.hpp/.cpp` | All 8 ending codes, titles, contextual epilogue twists (`buildContextualEpilogue`), verdict stamps, categories, and locked trophy hints |
 | `EventModels.hpp` | `EventData`, `ChoiceData`, `NewsEntry`, `RunRecord`, `ScreenState`, `EndingType`, `trimText` |
 | `DatabaseManager.hpp/.cpp` | SQLite connection, `prepare()` + `SqlQuery`, save slots, logs, archives, and `getUnlockedEndings()` |
-| `UIWidgets.hpp/.cpp` | Shared color palette, `drawText`/`drawWrappedText`, wrapping, fitting, currency formatting, cards, buttons |
+| `UIWidgets.hpp/.cpp` | Shared color palette, 2x supersampled `makeCrispText()`, `drawText`/`drawWrappedText`, wrapping, fitting, currency formatting, cards, buttons |
 | `AssetManager.hpp/.cpp` | Texture and dual-font cache (Segoe UI sans-serif + 3 editorial serif fonts), plain solid-color fallback boxes |
 | `AudioManager.hpp/.cpp` | Music fade transitions (fade-out -> swap -> fade-in), sound effect pool, mute |
 
@@ -58,7 +58,7 @@ Endings are checked in a fixed order so a single month cannot produce two result
 
 **RAII around SQLite.** `DatabaseManager` closes the connection in its destructor and uses a small guard object to finalise every prepared statement. Opening a newspaper, closing it, and opening it again therefore cannot leak statements.
 
-**`mapPixelToCoords` everywhere.** The game renders to a fixed 1280x720 view with black bars, while the window can be any size. Mouse coordinates are always translated through the view, otherwise the phone hotspot and the buttons drift.
+**`mapPixelToCoords` and 2x crisp text.** The game renders to a fixed 1280x720 view with black bars, while the window can be resized or switched into borderless fullscreen (`sf::Style::None` at native desktop resolution). Mouse coordinates always pass through `mapPixelToCoords`, and `UIWidgets::makeCrispText` rasterizes fonts at 2x size scaled by 0.5x so text stays razor-sharp on 1080p and 1440p screens.
 
 **Text helpers instead of raw `sf::Text`.** SFML does not wrap text, and glyph widths are not uniform. `wrapText` measures real glyphs, `fitTextToWidth` shrinks headings, and the draw helpers keep the same padding on every screen.
 

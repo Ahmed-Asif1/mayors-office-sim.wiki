@@ -39,9 +39,9 @@ Priority matters because a single click could otherwise satisfy two conditions.
 
 A hidden 0-100 value that most shady choices raise. The player never sees the number, only the consequences: red **BREAKING!** stories appear at 20, 40, 60 and 75, the crisis music starts at 60 or Month 10, and 85 triggers the Federal Raid. `checkAndLogHeatRumors` in `Game.cpp` handles the newspaper side.
 
-## 9. How does the window scale without breaking clicks?
+## 9. How does the window scale without breaking clicks or blurring text?
 
-The world is always 1280x720. `applyLetterboxView` fits that into the real window with black bars, and every mouse position goes through `window.mapPixelToCoords` before it is compared with a rectangle. That is why the phone and newspaper hotspots still work after resizing or going fullscreen.
+The world is always 1280x720. `applyLetterboxView` fits that into the real window (including native borderless fullscreen via `F11` or the HUD `Full` button) with black bars, every mouse position goes through `window.mapPixelToCoords`, and `UIWidgets::makeCrispText` rasterizes fonts at 2x size scaled down by 0.5x so text stays sharp at 1080p and 1440p.
 
 ## 10. What do the two test tools prove?
 

@@ -37,7 +37,7 @@ Click the manila folder on your desk (or press `O`) to open the **Executive Orde
 
 - **Public Rally:** Spend `$15,000` Treasury to gain `+6%` Approval.
 - **Backroom Deal:** Pocket `+$12,000` Personal Cash at the cost of `-3%` Approval and `+10` hidden Heat.
-- **Emergency Bond** and **Midnight Charter (Flee):** Shown with their unlock requirements (`Treasury < $20k` / `Personal >= $120k`) and active both inside the folder and on the bottom desk lip once unlocked.
+- **Emergency Bond** and **Midnight Charter (Flee):** Shown with their unlock requirements (`Treasury < $20k` / `Personal >= $120k`) and active inside the folder, on the bottom desk lip, and (for flight) by clicking **Personal (Flee!)** in the top HUD once unlocked. A brief newsprint toast across the upper desk also flashes every decision headline and unlock alert.
 
 ## Timed Urgent Calls
 
@@ -45,13 +45,13 @@ High-stakes crisis calls (**16 events**, including guaranteed core urgent calls 
 
 ## Archives & 8-Ending Trophy Gallery
 
-Open **Archives** from the Main Menu or Ending Screen to switch between **Past Terms** (your finished runs with full stats) and **Trophies (X/8)**. Unlocked endings show a gold civic trophy you can click to re-read its front page and artwork; locked endings display a one-line hint of how to reach them.
+Open **Archives** from the Main Menu or Ending Screen to switch between **Past Terms** (featuring a top career summary strip and verdict-stamped run rows) and **Trophies (X/8)**. Unlocked endings show a gold civic trophy you can click to re-read its front page and artwork; locked endings can be clicked to open a classified hint dossier explaining how to unlock them.
 
 ## Controls
 
 | Screen | Input | Action |
 | :--- | :--- | :--- |
-| Any | `F11` or `Alt+Enter` | Fullscreen / windowed |
+| Any | `F11`, `Alt+Enter`, or HUD `Full` | Borderless fullscreen / windowed (2x crisp text) |
 | Gameplay | `M` or click `Mute` in HUD | Mute music and effects (not while typing a name) |
 | Main menu | Type, `Backspace`, click | Name, Slot 1-3, Resume / New Game / Play, How to Play, Blind Mode, Archives |
 | Office hub | Click `?` or press `?` / `F1` | Open the Mayor's Briefing guide (`Space`, `Enter`, or `Esc` to close) |
