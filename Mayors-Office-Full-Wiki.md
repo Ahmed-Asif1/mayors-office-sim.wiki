@@ -35,9 +35,9 @@ The SFML libraries and the SQLite source are inside the repository, so there is 
 ## What the game is
 
 - **Public Approval**, **City Treasury**, your **Personal Cash** and a hidden **Corruption Heat** track drive everything.
-- **Two callers a month** for 12 months, including **timed Urgent crisis calls** (15s countdown), typewriter dialogue, and choices that plant flags to unlock or block later story arcs.
-- **Tactile Brass Tax Regulator** and an **Executive Orders** manila folder (Public Rally / Backroom Deal on a 3-month cooldown, plus Emergency Bond and Midnight Charter once unlocked), **Blind Mode**, a 3-step Mayor's Briefing guide, live **Crisis Office** and **Breaking Newspaper** art swaps, three save slots (`Slot 1-3`), a broadsheet newspaper, Past Terms Archive, and an **8-Ending Trophy Gallery**.
-- **Eight endings**, from honest re-election to a federal indictment to a flight from the airport.
+- **Two callers a month** for 12 months, including **timed Urgent crisis calls** (15s countdown with immediate watch-tick alert cues), crimson **FOLLOW-UP** badges on story-chain callbacks, typewriter dialogue, and choices that plant flags to unlock or block later story arcs.
+- **Tactile Brass Tax Regulator** (showing preset and monthly `% Pop` shift) and an **Executive Orders** manila folder (Public Rally / Backroom Deal on a 3-month cooldown with clear disabled status labels, plus Emergency Bond and Midnight Charter once unlocked), **Hot Off the Press** desk headline toasts, **borderless fullscreen with 2x crisp text**, **Blind Mode**, a 3-step Mayor's Briefing guide, live **Crisis Office** and **Breaking Newspaper** art swaps, three save slots (`Slot 1-3`), a broadsheet newspaper, a verdict-stamped **Past Terms** career ledger, and an **8-Ending Trophy Gallery** with clickable hint dossiers.
+- **Eight endings** with contextual epilogue twists, from honest re-election to a federal indictment to a flight from the airport.
 
 ## Wiki pages
 
@@ -79,7 +79,7 @@ Heat is shown indirectly: red **BREAKING!** stories appear in the newspaper at H
 
 ## The brass tax regulator
 
-Tax policy sits right on the mahogany desk as a five-notch brass lever. Hover any notch to preview your monthly net budget before clicking. Income is calculated as `Approval x multiplier`, where the multipliers are 60, 80, 100, 140 and 180 dollars per approval point.
+Tax policy sits right on the mahogany desk as a five-notch brass lever whose nameplate shows the preset and monthly approval shift (for example, `Tax: Standard (0% Pop)`). Hover any notch to preview your monthly net budget before clicking. Income is calculated as `Approval x multiplier`, where the multipliers are 60, 80, 100, 140 and 180 dollars per approval point.
 
 | Notch | Monthly Approval |
 | :--- | :--- |
@@ -99,23 +99,23 @@ Available once, when Treasury drops under $20,000. It adds $45,000 immediately, 
 
 Click the manila folder on your desk (or press `O`) to open the **Executive Orders** dossier. It holds two optional moves on a shared 3-month cooldown, plus your two emergency options:
 
-- **Public Rally:** Spend `$15,000` Treasury to gain `+6%` Approval.
-- **Backroom Deal:** Pocket `+$12,000` Personal Cash at the cost of `-3%` Approval and `+10` hidden Heat.
-- **Emergency Bond** and **Midnight Charter (Flee):** Shown with their unlock requirements (`Treasury < $20k` / `Personal >= $120k`) and active both inside the folder and on the bottom desk lip once unlocked.
+- **Public Rally:** Spend `$15,000` Treasury to gain `+6%` Approval (shows `Needs > $15k Treasury` or `Cooldown (X mo)` when unavailable).
+- **Backroom Deal:** Pocket `+$12,000` Personal Cash at the cost of `-3%` Approval and `+10` hidden Heat (shows `Cooldown (X mo)` while cooling down).
+- **Emergency Bond** and **Midnight Charter (Flee):** Shown with their unlock requirements (`Treasury < $20k` / `Personal >= $120k`) and active inside the folder, on the bottom desk lip, and (for flight) by clicking **Personal (Flee!)** in the top HUD once unlocked. A brief newsprint toast across the upper desk also flashes every decision headline and unlock alert.
 
-## Timed Urgent Calls
+## Timed Urgent Calls & Follow-Up Callbacks
 
-High-stakes crisis calls (**16 events**, including guaranteed core urgent calls in Months 2, 4, 6, 8, 10, and 12) ring with a crimson **URGENT** badge and a live **15-second countdown bar**. Freezing until time runs out prints a front-page scandal (`MAYOR FREEZES ON LIVE CRISIS LINE`), costs `-5%` Approval, and adds `+3` hidden Heat.
+High-stakes crisis calls (**16 events**, including guaranteed core urgent calls in Months 2, 4, 6, 8, 10, and 12) ring with a crimson **URGENT** badge, an immediate watch-tick cue when picked up (plus a desk phone ring if waiting as Call 2), and a live **15-second countdown bar**. Freezing until time runs out prints a front-page scandal (`MAYOR FREEZES ON LIVE CRISIS LINE`), costs `-5%` Approval, and adds `+3` hidden Heat. Calls triggered by an earlier decision also carry a crimson **FOLLOW-UP** badge in the memo header.
 
 ## Archives & 8-Ending Trophy Gallery
 
-Open **Archives** from the Main Menu or Ending Screen to switch between **Past Terms** (your finished runs with full stats) and **Trophies (X/8)**. Unlocked endings show a gold civic trophy you can click to re-read its front page and artwork; locked endings display a one-line hint of how to reach them.
+Open **Archives** from the Main Menu or Ending Screen to switch between **Past Terms** (featuring a top career summary strip and verdict-stamped run rows) and **Trophies (X/8)**. Unlocked endings show a gold civic trophy you can click to re-read its front page and artwork; locked endings can be clicked to open a classified hint dossier explaining how to unlock them.
 
 ## Controls
 
 | Screen | Input | Action |
 | :--- | :--- | :--- |
-| Any | `F11` or `Alt+Enter` | Fullscreen / windowed |
+| Any | `F11`, `Alt+Enter`, or HUD `Full` | Borderless fullscreen / windowed (2x crisp text) |
 | Gameplay | `M` or click `Mute` in HUD | Mute music and effects (not while typing a name) |
 | Main menu | Type, `Backspace`, click | Name, Slot 1-3, Resume / New Game / Play, How to Play, Blind Mode, Archives |
 | Office hub | Click `?` or press `?` / `F1` | Open the Mayor's Briefing guide (`Space`, `Enter`, or `Esc` to close) |
@@ -250,7 +250,7 @@ build\SeedCheck.exe --no-pause
 
 ## Portraits
 
-`portrait_key` is the file name without `.png` inside `assets/textures/` (`treasurer`, `editor`, `judge`, `mob_boss`, `developer`, and so on — 12 portraits total). Unknown keys fall back to a plain solid-color box, so a typo never crashes the game, but it will look odd.
+`portrait_key` is the file name without `.png` inside `assets/textures/` (`treasurer`, `editor`, `judge`, `mob_boss`, `developer`, and so on â€” 12 portraits total). Unknown keys fall back to a plain solid-color box, so a typo never crashes the game, but it will look odd.
 
 ## Balance testing
 
@@ -281,17 +281,17 @@ The project is split into three layers, and the rule is simple: game rules never
 | File | Responsibility |
 | :--- | :--- |
 | `main.cpp` | Sets DPI awareness, finds the executable folder, opens the window, calls `Game::run()` |
-| `Game.hpp` / `Game.cpp` | Window setup, 60 FPS loop, `update()`, and gameplay actions (calls, end month, endings) |
+| `Game.hpp` / `Game.cpp` | Window setup (including borderless fullscreen), 60 FPS loop, `update()` (including dynamic Orders cooldown/funds button labels), desk headline toasts, Urgent call audio cues, and gameplay actions (calls, end month, endings) |
 | `GameInput.cpp` | Mouse and keyboard input routing for every screen |
-| `GameRender.cpp` | Main menu, Editorial Noir HUD ribbon, 4 desk props (Phone, Brass Tax Regulator, Executive Orders folder, Newspaper), Orders dossier, end-of-month ledger, Mayor's Briefing, phone call dialogue |
-| `GameRenderOverlays.cpp` | Newspaper (with tier-specific rumor warnings & Storm Watch weather), ending screen + chart, archives & 8-Ending Trophy Gallery |
+| `GameRender.cpp` | Main menu, Editorial Noir HUD ribbon, 4 desk props (Phone, Brass Tax Regulator with `% Pop` plate, Executive Orders folder, Newspaper), desk headline toasts, Orders dossier, end-of-month ledger, Mayor's Briefing, phone call dialogue with crimson `FOLLOW-UP` badges |
+| `GameRenderOverlays.cpp` | Newspaper (with tier-specific rumor warnings & Storm Watch weather), contextual ending screen + chart, verdict-stamped Past Terms career ledger & clickable 8-Ending Trophy Gallery |
 | `Layout.hpp` | All named 1280x720 screen rectangles and button positions |
 | `CityState.hpp/.cpp` | The save state plus `meetsRequirements`, `applyChoice`, `advanceMonth`, and the three ending checks |
 | `Constants.hpp` | Every tunable number in one place: stats, taxes, thresholds, paths, hotspots |
-| `Endings.hpp/.cpp` | All 8 ending codes, titles, epilogue stories, verdict stamps, and locked trophy hints |
+| `Endings.hpp/.cpp` | All 8 ending codes, titles, contextual epilogue twists (`buildContextualEpilogue`), verdict stamps, categories, and locked trophy hints |
 | `EventModels.hpp` | `EventData`, `ChoiceData`, `NewsEntry`, `RunRecord`, `ScreenState`, `EndingType`, `trimText` |
 | `DatabaseManager.hpp/.cpp` | SQLite connection, `prepare()` + `SqlQuery`, save slots, logs, archives, and `getUnlockedEndings()` |
-| `UIWidgets.hpp/.cpp` | Shared color palette, `drawText`/`drawWrappedText`, wrapping, fitting, currency formatting, cards, buttons |
+| `UIWidgets.hpp/.cpp` | Shared color palette, 2x supersampled `makeCrispText()`, `drawText`/`drawWrappedText`, wrapping, fitting, currency formatting, cards, buttons |
 | `AssetManager.hpp/.cpp` | Texture and dual-font cache (Segoe UI sans-serif + 3 editorial serif fonts), plain solid-color fallback boxes |
 | `AudioManager.hpp/.cpp` | Music fade transitions (fade-out -> swap -> fade-in), sound effect pool, mute |
 
@@ -322,7 +322,7 @@ Endings are checked in a fixed order so a single month cannot produce two result
 
 **RAII around SQLite.** `DatabaseManager` closes the connection in its destructor and uses a small guard object to finalise every prepared statement. Opening a newspaper, closing it, and opening it again therefore cannot leak statements.
 
-**`mapPixelToCoords` everywhere.** The game renders to a fixed 1280x720 view with black bars, while the window can be any size. Mouse coordinates are always translated through the view, otherwise the phone hotspot and the buttons drift.
+**`mapPixelToCoords` and 2x crisp text.** The game renders to a fixed 1280x720 view with black bars, while the window can be resized or switched into borderless fullscreen (`sf::Style::None` at native desktop resolution). Mouse coordinates always pass through `mapPixelToCoords`, and `UIWidgets::makeCrispText` rasterizes fonts at 2x size scaled by 0.5x so text stays razor-sharp on 1080p and 1440p screens.
 
 **Text helpers instead of raw `sf::Text`.** SFML does not wrap text, and glyph widths are not uniform. `wrapText` measures real glyphs, `fitTextToWidth` shrinks headings, and the draw helpers keep the same padding on every screen.
 
@@ -474,9 +474,9 @@ Priority matters because a single click could otherwise satisfy two conditions.
 
 A hidden 0-100 value that most shady choices raise. The player never sees the number, only the consequences: red **BREAKING!** stories appear at 20, 40, 60 and 75, the crisis music starts at 60 or Month 10, and 85 triggers the Federal Raid. `checkAndLogHeatRumors` in `Game.cpp` handles the newspaper side.
 
-## 9. How does the window scale without breaking clicks?
+## 9. How does the window scale without breaking clicks or blurring text?
 
-The world is always 1280x720. `applyLetterboxView` fits that into the real window with black bars, and every mouse position goes through `window.mapPixelToCoords` before it is compared with a rectangle. That is why the phone and newspaper hotspots still work after resizing or going fullscreen.
+The world is always 1280x720. `applyLetterboxView` fits that into the real window (including native borderless fullscreen via `F11` or the HUD `Full` button) with black bars, every mouse position goes through `window.mapPixelToCoords`, and `UIWidgets::makeCrispText` rasterizes fonts at 2x size scaled down by 0.5x so text stays sharp at 1080p and 1440p.
 
 ## 10. What do the two test tools prove?
 

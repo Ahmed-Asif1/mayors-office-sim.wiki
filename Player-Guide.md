@@ -15,7 +15,7 @@ Heat is shown indirectly: red **BREAKING!** stories appear in the newspaper at H
 
 ## The brass tax regulator
 
-Tax policy sits right on the mahogany desk as a five-notch brass lever. Hover any notch to preview your monthly net budget before clicking. Income is calculated as `Approval x multiplier`, where the multipliers are 60, 80, 100, 140 and 180 dollars per approval point.
+Tax policy sits right on the mahogany desk as a five-notch brass lever whose nameplate shows the preset and monthly approval shift (for example, `Tax: Standard (0% Pop)`). Hover any notch to preview your monthly net budget before clicking. Income is calculated as `Approval x multiplier`, where the multipliers are 60, 80, 100, 140 and 180 dollars per approval point.
 
 | Notch | Monthly Approval |
 | :--- | :--- |
@@ -35,13 +35,13 @@ Available once, when Treasury drops under $20,000. It adds $45,000 immediately, 
 
 Click the manila folder on your desk (or press `O`) to open the **Executive Orders** dossier. It holds two optional moves on a shared 3-month cooldown, plus your two emergency options:
 
-- **Public Rally:** Spend `$15,000` Treasury to gain `+6%` Approval.
-- **Backroom Deal:** Pocket `+$12,000` Personal Cash at the cost of `-3%` Approval and `+10` hidden Heat.
+- **Public Rally:** Spend `$15,000` Treasury to gain `+6%` Approval (shows `Needs > $15k Treasury` or `Cooldown (X mo)` when unavailable).
+- **Backroom Deal:** Pocket `+$12,000` Personal Cash at the cost of `-3%` Approval and `+10` hidden Heat (shows `Cooldown (X mo)` while cooling down).
 - **Emergency Bond** and **Midnight Charter (Flee):** Shown with their unlock requirements (`Treasury < $20k` / `Personal >= $120k`) and active inside the folder, on the bottom desk lip, and (for flight) by clicking **Personal (Flee!)** in the top HUD once unlocked. A brief newsprint toast across the upper desk also flashes every decision headline and unlock alert.
 
-## Timed Urgent Calls
+## Timed Urgent Calls & Follow-Up Callbacks
 
-High-stakes crisis calls (**16 events**, including guaranteed core urgent calls in Months 2, 4, 6, 8, 10, and 12) ring with a crimson **URGENT** badge and a live **15-second countdown bar**. Freezing until time runs out prints a front-page scandal (`MAYOR FREEZES ON LIVE CRISIS LINE`), costs `-5%` Approval, and adds `+3` hidden Heat.
+High-stakes crisis calls (**16 events**, including guaranteed core urgent calls in Months 2, 4, 6, 8, 10, and 12) ring with a crimson **URGENT** badge, an immediate watch-tick cue when picked up (plus a desk phone ring if waiting as Call 2), and a live **15-second countdown bar**. Freezing until time runs out prints a front-page scandal (`MAYOR FREEZES ON LIVE CRISIS LINE`), costs `-5%` Approval, and adds `+3` hidden Heat. Calls triggered by an earlier decision also carry a crimson **FOLLOW-UP** badge in the memo header.
 
 ## Archives & 8-Ending Trophy Gallery
 

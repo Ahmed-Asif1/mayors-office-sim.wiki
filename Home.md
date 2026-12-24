@@ -35,8 +35,8 @@ The SFML libraries and the SQLite source are inside the repository, so there is 
 ## What the game is
 
 - **Public Approval**, **City Treasury**, your **Personal Cash** and a hidden **Corruption Heat** track drive everything.
-- **Two callers a month** for 12 months, including **timed Urgent crisis calls** (15s countdown), typewriter dialogue, and choices that plant flags to unlock or block later story arcs.
-- **Tactile Brass Tax Regulator** and an **Executive Orders** manila folder (Public Rally / Backroom Deal on a 3-month cooldown, plus Emergency Bond and Midnight Charter once unlocked), **Hot Off the Press** desk headline toasts, **borderless fullscreen with 2x crisp text**, **Blind Mode**, a 3-step Mayor's Briefing guide, live **Crisis Office** and **Breaking Newspaper** art swaps, three save slots (`Slot 1-3`), a broadsheet newspaper, a verdict-stamped **Past Terms** career ledger, and an **8-Ending Trophy Gallery** with clickable hint dossiers.
+- **Two callers a month** for 12 months, including **timed Urgent crisis calls** (15s countdown with immediate watch-tick alert cues), crimson **FOLLOW-UP** badges on story-chain callbacks, typewriter dialogue, and choices that plant flags to unlock or block later story arcs.
+- **Tactile Brass Tax Regulator** (showing preset and monthly `% Pop` shift) and an **Executive Orders** manila folder (Public Rally / Backroom Deal on a 3-month cooldown with clear disabled status labels, plus Emergency Bond and Midnight Charter once unlocked), **Hot Off the Press** desk headline toasts, **borderless fullscreen with 2x crisp text**, **Blind Mode**, a 3-step Mayor's Briefing guide, live **Crisis Office** and **Breaking Newspaper** art swaps, three save slots (`Slot 1-3`), a broadsheet newspaper, a verdict-stamped **Past Terms** career ledger, and an **8-Ending Trophy Gallery** with clickable hint dossiers.
 - **Eight endings** with contextual epilogue twists, from honest re-election to a federal indictment to a flight from the airport.
 
 ## Wiki pages
