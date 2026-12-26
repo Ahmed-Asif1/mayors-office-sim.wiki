@@ -28,15 +28,16 @@ Building produces three executables in `build\`:
 | :--- | :--- |
 | `MayorsOffice.exe` | The game. Needs its `assets` folder next to it. |
 | `SeedCheck.exe` | Validates every event, choice, flag and gate in the seed data. |
-| `SimBot.exe` | Plays 10,000 random terms and prints the ending distribution. |
+| `SimBot.exe` | Runs 9,300 random + 700 targeted strategy runs (10,000 simulated terms) and prints the ending distribution. |
 
 The SFML libraries and the SQLite source are inside the repository, so there is nothing else to install beyond MSYS2 UCRT64, CMake and Ninja.
 
 ## What the game is
 
 - **Public Approval**, **City Treasury**, your **Personal Cash** and a hidden **Corruption Heat** track drive everything.
-- **Two callers a month** for 12 months, including **timed Urgent crisis calls** (15s countdown with immediate watch-tick alert cues), crimson **FOLLOW-UP** badges on story-chain callbacks, typewriter dialogue, and choices that plant flags to unlock or block later story arcs.
-- **Tactile Brass Tax Regulator** (showing preset and monthly `% Pop` shift) and an **Executive Orders** manila folder (Public Rally / Backroom Deal on a 3-month cooldown with clear disabled status labels, plus Emergency Bond and Midnight Charter once unlocked), **Hot Off the Press** desk headline toasts, **borderless fullscreen with 2x crisp text**, **Blind Mode**, a 3-step Mayor's Briefing guide, live **Crisis Office** and **Breaking Newspaper** art swaps, three save slots (`Slot 1-3`), a broadsheet newspaper, a verdict-stamped **Past Terms** career ledger, and an **8-Ending Trophy Gallery** with clickable hint dossiers.
+- **Two callers a month** for 12 months, including **timed Urgent crisis calls** (15s countdown with immediate watch-tick cues), crimson **FOLLOW-UP** badges on story callbacks, typewriter dialogue (`45.0f` chars/sec with punctuation pauses), and flags that unlock or block later story arcs.
+- **Desk Tools & Modes:** A 5-notch **Brass Tax Regulator** (`% Pop` shift and hover budget preview), an **Executive Orders** folder (`Public Rally`, `Backroom Deal`, `Emergency Bond`, `Midnight Charter` with `1`-`4` hotkeys), clickable **Hot Off the Press** toasts (`2.0s` / `3.0s` urgent), **borderless fullscreen (`Full` / `Window`) with 2x crisp text**, **Blind Mode**, and the 3-step Mayor's Briefing.
+- **Reactive Office & Archives:** Live **Crisis Office** and **Breaking Newspaper** art swaps, three save slots (`Slot 1-3`), a broadsheet newspaper, a verdict-stamped **Past Terms** career ledger (with 2-step `Confirm Clear?` protection), and an **8-Ending Trophy Gallery** with clickable hint dossiers.
 - **Eight endings** with contextual epilogue twists, from honest re-election to a federal indictment to a flight from the airport.
 
 ## Wiki pages
@@ -97,40 +98,40 @@ Available once, when Treasury drops under $20,000. It adds $45,000 immediately, 
 
 ## Executive Orders Folder (`O`)
 
-Click the manila folder on your desk (or press `O`) to open the **Executive Orders** dossier. It holds two optional moves on a shared 3-month cooldown, plus your two emergency options:
+Click the manila folder on your desk (or press `O`) to open the **Executive Orders** dossier. It holds two optional moves on a shared 3-month cooldown, plus your two emergency options (accessible with keys `1`-`4` inside the folder):
 
-- **Public Rally:** Spend `$15,000` Treasury to gain `+6%` Approval (shows `Needs > $15k Treasury` or `Cooldown (X mo)` when unavailable).
-- **Backroom Deal:** Pocket `+$12,000` Personal Cash at the cost of `-3%` Approval and `+10` hidden Heat (shows `Cooldown (X mo)` while cooling down).
-- **Emergency Bond** and **Midnight Charter (Flee):** Shown with their unlock requirements (`Treasury < $20k` / `Personal >= $120k`) and active inside the folder, on the bottom desk lip, and (for flight) by clicking **Personal (Flee!)** in the top HUD once unlocked. A brief newsprint toast across the upper desk also flashes every decision headline and unlock alert.
+- **Public Rally (`1`):** Spend `$15,000` Treasury to gain `+6%` Approval (shows `Needs > $15k Treasury` or `Cooldown (X mo)` when unavailable).
+- **Backroom Deal (`2`):** Pocket `+$12,000` Personal Cash at the cost of `-3%` Approval and `+10` hidden Heat (shows `Cooldown (X mo)` while cooling down).
+- **Emergency Bond (`3`)** and **Midnight Charter (`4` / Flee):** Shown with their unlock requirements (`Treasury < $20k` / `Personal >= $120k`) and active inside the folder, on the bottom desk lip, and (for flight) by clicking **Personal (Flee!)** in the top HUD once unlocked. Brief **Hot Off the Press** toasts across the upper desk (`2.0s` standard, `3.0s` urgent; click to dismiss) flash every decision headline and unlock alert.
 
-## Timed Urgent Calls & Follow-Up Callbacks
+## Timed Urgent Calls, Gated Choices & Follow-Up Callbacks
 
-High-stakes crisis calls (**16 events**, including guaranteed core urgent calls in Months 2, 4, 6, 8, 10, and 12) ring with a crimson **URGENT** badge, an immediate watch-tick cue when picked up (plus a desk phone ring if waiting as Call 2), and a live **15-second countdown bar**. Freezing until time runs out prints a front-page scandal (`MAYOR FREEZES ON LIVE CRISIS LINE`), costs `-5%` Approval, and adds `+3` hidden Heat. Calls triggered by an earlier decision also carry a crimson **FOLLOW-UP** badge in the memo header.
+High-stakes crisis calls (**16 events**, including guaranteed core urgent calls in Months 2, 4, 6, 8, 10, and 12) ring with a crimson **URGENT** badge, an immediate watch-tick cue when picked up (plus a desk phone ring if waiting as Call 2), and a live **15-second countdown bar**. Dialogue types out at `45.0f` chars/sec with brief punctuation pauses (`0.06s` on `, ; :` and `0.12s` on `. ? !`), and clicking the memo or pressing `Space`/`Enter` skips straight to the full quote. Freezing until time runs out prints a front-page scandal (`MAYOR FREEZES ON LIVE CRISIS LINE`), costs `-5%` Approval, and adds `+3` hidden Heat. Calls triggered by an earlier decision also carry a crimson **FOLLOW-UP** badge in the memo header. Gated choices show `"Min: ..."` when you meet the requirement, or dim with a lock icon and `"Needs ..."` when locked.
 
-## Archives & 8-Ending Trophy Gallery
+## Ending Screen, Archives & 8-Ending Trophy Gallery
 
-Open **Archives** from the Main Menu or Ending Screen to switch between **Past Terms** (featuring a top career summary strip and verdict-stamped run rows) and **Trophies (X/8)**. Unlocked endings show a gold civic trophy you can click to re-read its front page and artwork; locked endings can be clicked to open a classified hint dossier explaining how to unlock them.
+When a term ends, the Special Edition front page displays a faint `55% goal` reference line on the 12-month chart and a `NEW TROPHY UNLOCKED` badge the first time you earn that ending. Open **Archives** from the Main Menu or Ending Screen to switch between **Past Terms** (featuring a top career summary strip, verdict-stamped run rows, and 2-step `Confirm Clear?` protection on **Clear All History**) and **Trophies (X/8)**. Unlocked endings show a gold civic trophy you can click to re-read its front page and artwork; locked endings can be clicked to open a classified hint dossier explaining how to unlock them.
 
 ## Controls
 
 | Screen | Input | Action |
 | :--- | :--- | :--- |
-| Any | `F11`, `Alt+Enter`, or HUD `Full` | Borderless fullscreen / windowed (2x crisp text) |
+| Any | `F11`, `Alt+Enter`, or HUD `Full` / `Window` | Borderless fullscreen / windowed (2x crisp text) |
 | Gameplay | `M` or click `Mute` in HUD | Mute music and effects (not while typing a name) |
-| Main menu | Type, `Backspace`, click | Name, Slot 1-3, Resume / New Game / Play, How to Play, Blind Mode, Archives |
-| Office hub | Click `?` or press `?` / `F1` | Open the Mayor's Briefing guide (`Space`, `Enter`, or `Esc` to close) |
-| Office hub | `P` or `C`, or click the phone | Answer the next call |
+| Main menu | Type, `Backspace`, `Enter`, click | Name, Slot 1-3, `Enter` to Resume or Play, How to Play, Blind Mode, Archives (`Esc` cancels `Confirm New?`) |
+| Office hub | Click `?`, `F1`, or `/` | Open the Mayor's Briefing guide (`Space`, `Enter`, `Esc`, or outside click to close) |
+| Office hub | `P` / `C`, click phone, or click bottom call prompt | Answer the next call |
 | Office hub | `Left` / `Right`, `[` / `]`, or click a notch | Slide the brass tax regulator |
-| Office hub | `O`, or click the Orders folder | Open the **Executive Orders** dossier (Rally, Deal, Bond, Charter) |
+| Office hub | `O`, or click the Orders folder (`1`-`4` inside) | Open the **Executive Orders** dossier (Rally, Deal, Bond, Charter) |
 | Office hub | `N`, or click the newspaper | Open the Chronicle |
-| Office hub | `Space` / `Enter`, or click End Month | Settle the month |
-| Office hub | Click **Emergency Bond** / **Flee Country** | Appears on the bottom lip (and inside Orders) once unlocked |
-| Settlement modal | Click, `Space`, `Enter`, `Esc` | Start the next month |
-| Call screen | Click / `Space` while typing | Skip typewriter reveal instantly |
-| Call screen | Click a card, or `1`-`4` | Sign that directive |
+| Office hub | `Space` / `Enter`, or click End Month | Settle the month (click a desk toast anytime to dismiss it early) |
+| Office hub | Click **Emergency Bond** / **Flee Country** | Appears on the bottom lip (and inside Orders) once unlocked; clicking **Personal (Flee!)** in HUD also opens flight |
+| Settlement modal | Click inside/outside, `Space`, `Enter`, `Esc` | Start the next month |
+| Call screen | Click memo / `Space` / `Enter` while typing | Skip typewriter reveal instantly |
+| Call screen | Click a card, `1`-`4`, or `Up`/`Down` + `Enter` | Focus and sign that directive |
 | Call screen | `H` or click the button | Toggle Blind Mode |
-| Newspaper / Archives | `Left` / `Right`, `Esc` | Flip pages, close |
-| Ending screen | Click, `Esc` | Back to the menu or the Archives |
+| Newspaper / Archives | `Left` / `Right`, `PageUp` / `PageDown`, Mouse Wheel, `Esc` | Scroll pages, close (outside click closes Newspaper and Trophy modal; **Clear All History** uses 2-step `Confirm Clear?`) |
+| Ending screen | Click, `Enter`, `Space`, `Esc` | Back to the menu or the Archives |
 
 ## The eight endings
 
@@ -174,6 +175,7 @@ Every event is one row in `events`:
 | `dialogue_text` | What the caller says |
 | `required_flag` | Event only appears if this flag is set, or NULL |
 | `forbidden_flag` | Event is skipped if this flag is set, or NULL |
+| `is_urgent` | `1` for a 15-second timed crisis call, `0` for a standard call |
 
 Every choice is a row in `choices`, pointing at its event:
 
@@ -182,7 +184,7 @@ Every choice is a row in `choices`, pointing at its event:
 | `choice_id` | `event_id * 10 + number`, e.g. `1011` |
 | `event_id` | The event this choice belongs to |
 | `choice_text` | What the player signs. Narrative only. |
-| `min_popularity`, `min_reserves` | Gate: the choice is greyed out below these values |
+| `min_popularity`, `min_reserves` | Gate: shows `Min: ...` when met, or dims with `Needs ...` below these values |
 | `delta_popularity`, `delta_reserves`, `delta_personal`, `delta_heat` | Stat changes |
 | `sets_flag` | Flag written after the choice, or NULL |
 | `news_headline`, `news_body` | What the Chronicle prints |
@@ -197,34 +199,38 @@ Every choice is a row in `choices`, pointing at its event:
 
 ## Adding an event, step by step
 
-1. Pick an unused ID, for example Month 6, third call: `event_id = 603`.
+1. Pick an unused ID, for example Month 6, fourth call: `event_id = 606`.
 2. Add the event row and its choices in `assets/sql/seed.sql`, following an existing block.
 
 ```sql
 INSERT INTO events (event_id, month, sequence_order, speaker_name, portrait_key,
-                    dialogue_text, required_flag, forbidden_flag)
-VALUES (603, 6, 3, 'City Engineer', 'judge',
+                    dialogue_text, required_flag, forbidden_flag, is_urgent)
+VALUES (606, 6, 4, 'City Engineer', 'judge',
         'The river wall is holding, Mayor, but only just. I can start repairs tonight or wait for the spring budget.',
-        NULL, NULL);
+        NULL, NULL, 0);
 
 INSERT INTO choices (choice_id, event_id, choice_text, min_popularity, min_reserves,
                      delta_popularity, delta_reserves, delta_personal, delta_heat,
                      sets_flag, news_headline, news_body)
 VALUES
-(6031, 603, 'Start the repairs tonight and pay the overtime', 0, 30000,
+(6061, 606, 'Start the repairs tonight and pay the overtime', 0, 30000,
  6, -30000, 0, -2, 'river_wall_fixed',
  'RIVER WALL REPAIRS BEGIN BEFORE THE THAW',
  'Crews worked through the night along the east bank while the mayor toured the site at dawn.'),
-(6032, 603, 'Wait for the spring budget and hope the wall holds', 0, 0,
+(6062, 606, 'Wait for the spring budget and hope the wall holds', 0, 0,
  -4, 0, 0, 0, NULL,
  'CITY WAITS ON RIVER WALL REPAIRS',
  'Opposition councillors called the delay short-sighted as engineers warned of a narrow margin.');
 ```
 
-3. If you add a gate on a later event, use the flag you just set:
+3. If you add a follow-up event in a later month, gate it with `required_flag` (for example Month 7, `event_id = 705`):
 
 ```sql
-UPDATE events SET required_flag = 'river_wall_fixed' WHERE event_id = 604;
+INSERT INTO events (event_id, month, sequence_order, speaker_name, portrait_key,
+                    dialogue_text, required_flag, forbidden_flag, is_urgent)
+VALUES (705, 7, 4, 'City Treasurer', 'treasurer',
+        'Those river wall crews saved East Dock from flooding, and shippers want to thank City Hall.',
+        'river_wall_fixed', NULL, 0);
 ```
 
 4. Rebuild or copy the seed, then recreate the database:
@@ -250,11 +256,11 @@ build\SeedCheck.exe --no-pause
 
 ## Portraits
 
-`portrait_key` is the file name without `.png` inside `assets/textures/` (`treasurer`, `editor`, `judge`, `mob_boss`, `developer`, and so on â€” 12 portraits total). Unknown keys fall back to a plain solid-color box, so a typo never crashes the game, but it will look odd.
+`portrait_key` is the file name without `.png` inside `assets/textures/` (`treasurer`, `editor`, `judge`, `mob_boss`, `developer`, and so on, across 12 portraits). Unknown keys fall back to a plain solid-color box, so a typo never crashes the game, but it will look odd.
 
 ## Balance testing
 
-`SimBot.exe` plays ten thousand random runs against your data and prints how often each ending happens. If one ending appears 90% of the time, the numbers are off. Run it after every meaningful data change:
+`SimBot.exe` plays 10,000 simulated terms (9,300 random runs plus 700 targeted strategy runs across 7 archetypes) against your data and prints how often each ending happens. If one ending appears over 60% of the time, the numbers are off. Run it after every meaningful data change:
 
 ```bat
 build\SimBot.exe --no-pause
@@ -281,27 +287,27 @@ The project is split into three layers, and the rule is simple: game rules never
 | File | Responsibility |
 | :--- | :--- |
 | `main.cpp` | Sets DPI awareness, finds the executable folder, opens the window, calls `Game::run()` |
-| `Game.hpp` / `Game.cpp` | Window setup (including borderless fullscreen), 60 FPS loop, `update()` (including dynamic Orders cooldown/funds button labels), desk headline toasts, Urgent call audio cues, and gameplay actions (calls, end month, endings) |
-| `GameInput.cpp` | Mouse and keyboard input routing for every screen |
-| `GameRender.cpp` | Main menu, Editorial Noir HUD ribbon, 4 desk props (Phone, Brass Tax Regulator with `% Pop` plate, Executive Orders folder, Newspaper), desk headline toasts, Orders dossier, end-of-month ledger, Mayor's Briefing, phone call dialogue with crimson `FOLLOW-UP` badges |
-| `GameRenderOverlays.cpp` | Newspaper (with tier-specific rumor warnings & Storm Watch weather), contextual ending screen + chart, verdict-stamped Past Terms career ledger & clickable 8-Ending Trophy Gallery |
+| `Game.hpp` / `Game.cpp` | Window setup (including borderless fullscreen), 60 FPS loop, `update()`, dynamic OS cursor, desk headline toasts, typewriter pacing (`45.0f` cps + punctuation pauses), Urgent call audio cues, and gameplay actions (calls, end month, endings) |
+| `GameInput.cpp` | Mouse, keyboard, wheel scrolling, and backdrop dismissal routing for every screen |
+| `GameRender.cpp` | Main menu, Editorial Noir HUD ribbon (with hover tooltips and `Full` / `Window` label), 4 desk props (Phone, Brass Tax Regulator with `% Pop` plate, Executive Orders folder, Newspaper), clickable desk headline toasts, Orders dossier, end-of-month ledger, Mayor's Briefing, phone call dialogue with crimson `FOLLOW-UP` badges |
+| `GameRenderOverlays.cpp` | Newspaper (with tier-specific rumor warnings & Storm Watch weather), contextual ending screen + chart (with `55% goal` reference line & `NEW TROPHY UNLOCKED` badge), verdict-stamped Past Terms career ledger & clickable 8-Ending Trophy Gallery |
 | `Layout.hpp` | All named 1280x720 screen rectangles and button positions |
 | `CityState.hpp/.cpp` | The save state plus `meetsRequirements`, `applyChoice`, `advanceMonth`, and the three ending checks |
-| `Constants.hpp` | Every tunable number in one place: stats, taxes, thresholds, paths, hotspots |
+| `Constants.hpp` | Every tunable number in one place: stats, taxes, thresholds, typewriter/toast timings, paths, hotspots |
 | `Endings.hpp/.cpp` | All 8 ending codes, titles, contextual epilogue twists (`buildContextualEpilogue`), verdict stamps, categories, and locked trophy hints |
 | `EventModels.hpp` | `EventData`, `ChoiceData`, `NewsEntry`, `RunRecord`, `ScreenState`, `EndingType`, `trimText` |
 | `DatabaseManager.hpp/.cpp` | SQLite connection, `prepare()` + `SqlQuery`, save slots, logs, archives, and `getUnlockedEndings()` |
-| `UIWidgets.hpp/.cpp` | Shared color palette, 2x supersampled `makeCrispText()`, `drawText`/`drawWrappedText`, wrapping, fitting, currency formatting, cards, buttons |
+| `UIWidgets.hpp/.cpp` | Shared color palette, 2x supersampled `makeCrispText()`, `drawText`/`drawWrappedText`, wrapping, fitting, currency formatting, cards (`Min: ...` vs `Needs ...`), buttons |
 | `AssetManager.hpp/.cpp` | Texture and dual-font cache (Segoe UI sans-serif + 3 editorial serif fonts), plain solid-color fallback boxes |
-| `AudioManager.hpp/.cpp` | Music fade transitions (fade-out -> swap -> fade-in), sound effect pool, mute |
+| `AudioManager.hpp/.cpp` | Music fade transitions (fade-out -> swap -> fade-in, `0.20s` fast fade-out on urgent calls), sound effect pool, mute |
 
 ## A choice, from click to newspaper
 
 1. `Game::handleEvents` converts the mouse position with `mapPixelToCoords`, so clicks hit the right card at any window size.
-2. The chosen `ChoiceData` is passed to `CityState::applyChoice`, which adds the deltas, clamps stats to their limits, stores the flag and queues the next month's callers.
-3. `Game` writes the decision to `decision_log` and the headline to the newspaper cache through `DatabaseManager`.
-4. The save slot is updated with one statement, so closing the game right after a choice loses nothing.
-5. The screen moves to the settlement or the next call, and the Chronicle now has a new front page.
+2. `beginChoiceStamp` plays `stamp_thud`, animates the red `SIGNED` stamp, and hands `ChoiceData` to `CityState::applyChoice`, which adds the deltas, clamps stats to their limits, and stores any story flag.
+3. `Game` writes the decision to `decision_log` and refreshes the newspaper cache through `DatabaseManager`.
+4. The save slot is updated in place (`ON CONFLICT DO UPDATE`), so closing the game right after a choice loses nothing.
+5. `Game` spawns floating HUD popups, displays a clickable `DESK_TOAST` (`2.0s` / `3.0s`), and rings the phone if Call 2 awaits.
 6. After every step, the game asks `CityState` whether an ending has been reached.
 
 ## Ending priority
@@ -320,7 +326,7 @@ Endings are checked in a fixed order so a single month cannot produce two result
 
 **`ON CONFLICT DO UPDATE` instead of `INSERT OR REPLACE`.** Replace deletes the existing row first. The save slot owns its decision log and run history with cascading deletes, so replacing the slot would silently erase the run's history. `ON CONFLICT DO UPDATE` edits the row in place and appends the log entry in the same transaction.
 
-**RAII around SQLite.** `DatabaseManager` closes the connection in its destructor and uses a small guard object to finalise every prepared statement. Opening a newspaper, closing it, and opening it again therefore cannot leak statements.
+**RAII around SQLite (automatic resource cleanup).** RAII is a C++ pattern where an object acquires a resource on creation and frees it automatically when its destructor runs at the end of a scope. `DatabaseManager` closes the SQLite connection in `~DatabaseManager()` and uses a small `SqlQuery` wrapper to call `sqlite3_finalize()` on every prepared statement. Opening a newspaper, closing it, and opening it again therefore cannot leak statements.
 
 **`mapPixelToCoords` and 2x crisp text.** The game renders to a fixed 1280x720 view with black bars, while the window can be resized or switched into borderless fullscreen (`sf::Style::None` at native desktop resolution). Mouse coordinates always pass through `mapPixelToCoords`, and `UIWidgets::makeCrispText` rasterizes fonts at 2x size scaled by 0.5x so text stays razor-sharp on 1080p and 1440p screens.
 
@@ -332,7 +338,7 @@ Endings are checked in a fixed order so a single month cannot produce two result
 
 | Table | Purpose |
 | :--- | :--- |
-| `events` | Callers, dialogue, gating flags |
+| `events` | Callers, dialogue, gating flags, `is_urgent` |
 | `choices` | Stat deltas, requirements, flags, headlines |
 | `save_slots` | The current run: stats, month, tax, flags, queue |
 | `decision_log` | Every choice taken, by month |
@@ -400,7 +406,7 @@ It exits non-zero on the first broken rule, which is why `build.bat` stops when 
 
 ### SimBot
 
-Plays 10,000 random terms, applying real choices and real monthly maths. At the end it prints how often each of the eight endings happened, plus the highest personal balance reached. It is the balance check: if one ending dominates, the numbers in `Constants.hpp` or the seed deltas need work.
+Plays 10,000 simulated terms (9,300 random runs and 700 targeted strategy runs across 7 archetypes), applying real choices, desk actions, and monthly maths. At the end it prints how often each of the eight endings happened, plus the highest personal balance reached. It is the balance check: if one ending dominates (over 60%), the numbers in `Constants.hpp` or the seed deltas need work.
 
 ## Continuous integration
 
@@ -450,7 +456,7 @@ The story is data, not code: 48 events, 152 choices, gates, flags and newspaper 
 
 ## 4. How are choices locked?
 
-`CityState::meetsRequirements` checks `min_popularity` and `min_reserves` against the current stats. `UIWidgets::ChoiceCard` draws locked cards differently, but the real check is in the rules layer, so a click cannot bypass it.
+`CityState::meetsRequirements` checks `min_popularity` and `min_reserves` against the current stats. `UIWidgets::ChoiceCard` shows `"Min: ..."` when requirements are met and dims locked cards with a lock icon and `"Needs ..."`, while the real gate check stays in the rules layer so a click cannot bypass it.
 
 ## 5. Why `ON CONFLICT DO UPDATE` and not `INSERT OR REPLACE`?
 
@@ -476,11 +482,11 @@ A hidden 0-100 value that most shady choices raise. The player never sees the nu
 
 ## 9. How does the window scale without breaking clicks or blurring text?
 
-The world is always 1280x720. `applyLetterboxView` fits that into the real window (including native borderless fullscreen via `F11` or the HUD `Full` button) with black bars, every mouse position goes through `window.mapPixelToCoords`, and `UIWidgets::makeCrispText` rasterizes fonts at 2x size scaled down by 0.5x so text stays sharp at 1080p and 1440p.
+The world is always 1280x720. `applyLetterboxView` fits that into the real window (including native borderless fullscreen via `F11` or the HUD `Full` / `Window` button) with black bars, every mouse position goes through `window.mapPixelToCoords`, and `UIWidgets::makeCrispText` rasterizes fonts at 2x size scaled down by 0.5x so text stays sharp at 1080p and 1440p.
 
 ## 10. What do the two test tools prove?
 
-`SeedCheck` proves the content is valid: no dead gates, no missing safe choice, no flags used before they are set, all rumor tiers reachable. `SimBot` proves the balance: 10,000 random playthroughs and a report of how often each ending happens. Both reuse the game's own rules code, so they test the real thing.
+`SeedCheck` proves the content is valid: no dead gates, no missing safe choice, no flags used before they are set, all rumor tiers reachable. `SimBot` proves the balance: 9,300 random playthroughs plus 700 targeted strategy runs (10,000 total) and a report of how often each ending happens. Both reuse the game's own rules code, so they test the real thing.
 
 ## 11. Where do I change the balance?
 
@@ -496,7 +502,7 @@ It removes `std::` noise from implementation files without leaking names into he
 
 ## 14. How is audio handled?
 
-`AudioManager` streams one `sf::Music` track at a time and transitions between tracks using a 3-state fade (`FADING_OUT` -> swap track -> `FADING_IN` -> `STEADY`). Sound effects run through a pool of up to 8 `sf::Sound` objects so the phone and the gavel can overlap. `M` toggles mute, except while typing a name on the menu.
+`AudioManager` streams one `sf::Music` track at a time and transitions between tracks using a 3-state fade (`FADING_OUT` -> swap track -> `FADING_IN` -> `STEADY`, with a faster `0.20s` fade-out on urgent calls). Sound effects run through a pool of up to 8 `sf::Sound` objects so the phone and the gavel can overlap. `M` toggles mute, except while typing a name on the menu.
 
 ## 15. What would you add next?
 

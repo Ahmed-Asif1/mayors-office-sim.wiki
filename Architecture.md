@@ -17,10 +17,10 @@ The project is split into three layers, and the rule is simple: game rules never
 | File | Responsibility |
 | :--- | :--- |
 | `main.cpp` | Sets DPI awareness, finds the executable folder, opens the window, calls `Game::run()` |
-| `Game.hpp` / `Game.cpp` | Window setup (including borderless fullscreen), 60 FPS loop, `update()` (including dynamic Orders cooldown/funds button labels), desk headline toasts, Urgent call audio cues, and gameplay actions (calls, end month, endings) |
-| `GameInput.cpp` | Mouse and keyboard input routing for every screen |
-| `GameRender.cpp` | Main menu, Editorial Noir HUD ribbon, 4 desk props (Phone, Brass Tax Regulator with `% Pop` plate, Executive Orders folder, Newspaper), desk headline toasts, Orders dossier, end-of-month ledger, Mayor's Briefing, phone call dialogue with crimson `FOLLOW-UP` badges |
-| `GameRenderOverlays.cpp` | Newspaper (with tier-specific rumor warnings & Storm Watch weather), contextual ending screen + chart, verdict-stamped Past Terms career ledger & clickable 8-Ending Trophy Gallery |
+| `Game.hpp` / `Game.cpp` | Window setup (including borderless fullscreen), 60 FPS loop, `update()`, dynamic OS cursor, desk headline toasts, Urgent call audio cues, and gameplay actions (calls, end month, endings) |
+| `GameInput.cpp` | Mouse, keyboard, wheel scrolling, and backdrop dismissal routing for every screen |
+| `GameRender.cpp` | Main menu, Editorial Noir HUD ribbon (with hover tooltips), 4 desk props (Phone, Brass Tax Regulator with `% Pop` plate, Executive Orders folder, Newspaper), clickable desk headline toasts, Orders dossier, end-of-month ledger, Mayor's Briefing, phone call dialogue with crimson `FOLLOW-UP` badges |
+| `GameRenderOverlays.cpp` | Newspaper (with tier-specific rumor warnings & Storm Watch weather), contextual ending screen + chart (with `55% goal` reference line & `NEW TROPHY UNLOCKED` badge), verdict-stamped Past Terms career ledger & clickable 8-Ending Trophy Gallery |
 | `Layout.hpp` | All named 1280x720 screen rectangles and button positions |
 | `CityState.hpp/.cpp` | The save state plus `meetsRequirements`, `applyChoice`, `advanceMonth`, and the three ending checks |
 | `Constants.hpp` | Every tunable number in one place: stats, taxes, thresholds, paths, hotspots |
@@ -56,7 +56,7 @@ Endings are checked in a fixed order so a single month cannot produce two result
 
 **`ON CONFLICT DO UPDATE` instead of `INSERT OR REPLACE`.** Replace deletes the existing row first. The save slot owns its decision log and run history with cascading deletes, so replacing the slot would silently erase the run's history. `ON CONFLICT DO UPDATE` edits the row in place and appends the log entry in the same transaction.
 
-**RAII around SQLite.** `DatabaseManager` closes the connection in its destructor and uses a small guard object to finalise every prepared statement. Opening a newspaper, closing it, and opening it again therefore cannot leak statements.
+**RAII around SQLite (automatic resource cleanup).** RAII is a C++ pattern where an object acquires a resource on creation and frees it automatically when its destructor runs at the end of a scope. `DatabaseManager` closes the SQLite connection in `~DatabaseManager()` and uses a small `SqlQuery` wrapper to call `sqlite3_finalize()` on every prepared statement. Opening a newspaper, closing it, and opening it again therefore cannot leak statements.
 
 **`mapPixelToCoords` and 2x crisp text.** The game renders to a fixed 1280x720 view with black bars, while the window can be resized or switched into borderless fullscreen (`sf::Style::None` at native desktop resolution). Mouse coordinates always pass through `mapPixelToCoords`, and `UIWidgets::makeCrispText` rasterizes fonts at 2x size scaled by 0.5x so text stays razor-sharp on 1080p and 1440p screens.
 

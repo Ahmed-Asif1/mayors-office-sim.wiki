@@ -51,22 +51,22 @@ Open **Archives** from the Main Menu or Ending Screen to switch between **Past T
 
 | Screen | Input | Action |
 | :--- | :--- | :--- |
-| Any | `F11`, `Alt+Enter`, or HUD `Full` | Borderless fullscreen / windowed (2x crisp text) |
+| Any | `F11`, `Alt+Enter`, or HUD `Full` / `Window` | Borderless fullscreen / windowed (2x crisp text) |
 | Gameplay | `M` or click `Mute` in HUD | Mute music and effects (not while typing a name) |
-| Main menu | Type, `Backspace`, click | Name, Slot 1-3, Resume / New Game / Play, How to Play, Blind Mode, Archives |
-| Office hub | Click `?` or press `?` / `F1` | Open the Mayor's Briefing guide (`Space`, `Enter`, or `Esc` to close) |
-| Office hub | `P` or `C`, or click the phone | Answer the next call |
+| Main menu | Type, `Backspace`, `Enter`, click | Name, Slot 1-3, `Enter` to Resume or Play, How to Play, Blind Mode, Archives (`Esc` cancels `Confirm New?`) |
+| Office hub | Click `?`, `F1`, or `/` | Open the Mayor's Briefing guide (`Space`, `Enter`, `Esc`, or outside click to close) |
+| Office hub | `P` / `C`, click phone, or click bottom call prompt | Answer the next call |
 | Office hub | `Left` / `Right`, `[` / `]`, or click a notch | Slide the brass tax regulator |
-| Office hub | `O`, or click the Orders folder | Open the **Executive Orders** dossier (Rally, Deal, Bond, Charter) |
+| Office hub | `O`, or click the Orders folder (`1`-`4` inside) | Open the **Executive Orders** dossier (Rally, Deal, Bond, Charter) |
 | Office hub | `N`, or click the newspaper | Open the Chronicle |
-| Office hub | `Space` / `Enter`, or click End Month | Settle the month |
-| Office hub | Click **Emergency Bond** / **Flee Country** | Appears on the bottom lip (and inside Orders) once unlocked |
-| Settlement modal | Click, `Space`, `Enter`, `Esc` | Start the next month |
-| Call screen | Click / `Space` while typing | Skip typewriter reveal instantly |
-| Call screen | Click a card, or `1`-`4` | Sign that directive |
+| Office hub | `Space` / `Enter`, or click End Month | Settle the month (click a desk toast anytime to dismiss it early) |
+| Office hub | Click **Emergency Bond** / **Flee Country** | Appears on the bottom lip (and inside Orders) once unlocked; clicking **Personal (Flee!)** in HUD also opens flight |
+| Settlement modal | Click inside/outside, `Space`, `Enter`, `Esc` | Start the next month |
+| Call screen | Click memo / `Space` / `Enter` while typing | Skip typewriter reveal instantly |
+| Call screen | Click a card, `1`-`4`, or `Up`/`Down` + `Enter` | Focus and sign that directive |
 | Call screen | `H` or click the button | Toggle Blind Mode |
-| Newspaper / Archives | `Left` / `Right`, `Esc` | Flip pages, close |
-| Ending screen | Click, `Esc` | Back to the menu or the Archives |
+| Newspaper / Archives | `Left` / `Right`, `PageUp` / `PageDown`, Mouse Wheel, `Esc` | Scroll pages, close (outside click closes Newspaper and Trophy modal; **Clear All History** uses 2-step `Confirm Clear?`) |
+| Ending screen | Click, `Enter`, `Space`, `Esc` | Back to the menu or the Archives |
 
 ## The eight endings
 

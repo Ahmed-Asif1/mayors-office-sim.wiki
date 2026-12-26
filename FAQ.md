@@ -45,7 +45,7 @@ The world is always 1280x720. `applyLetterboxView` fits that into the real windo
 
 ## 10. What do the two test tools prove?
 
-`SeedCheck` proves the content is valid: no dead gates, no missing safe choice, no flags used before they are set, all rumor tiers reachable. `SimBot` proves the balance: 10,000 random playthroughs and a report of how often each ending happens. Both reuse the game's own rules code, so they test the real thing.
+`SeedCheck` proves the content is valid: no dead gates, no missing safe choice, no flags used before they are set, all rumor tiers reachable. `SimBot` proves the balance: 9,300 random playthroughs plus 700 targeted strategy runs (10,000 total) and a report of how often each ending happens. Both reuse the game's own rules code, so they test the real thing.
 
 ## 11. Where do I change the balance?
 
@@ -61,7 +61,7 @@ It removes `std::` noise from implementation files without leaking names into he
 
 ## 14. How is audio handled?
 
-`AudioManager` streams one `sf::Music` track at a time and transitions between tracks using a 3-state fade (`FADING_OUT` -> swap track -> `FADING_IN` -> `STEADY`). Sound effects run through a pool of up to 8 `sf::Sound` objects so the phone and the gavel can overlap. `M` toggles mute, except while typing a name on the menu.
+`AudioManager` streams one `sf::Music` track at a time and transitions between tracks using a 3-state fade (`FADING_OUT` -> swap track -> `FADING_IN` -> `STEADY`, with a faster `0.20s` fade-out on urgent calls). Sound effects run through a pool of up to 8 `sf::Sound` objects so the phone and the gavel can overlap. `M` toggles mute, except while typing a name on the menu.
 
 ## 15. What would you add next?
 

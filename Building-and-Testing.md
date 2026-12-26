@@ -54,7 +54,7 @@ It exits non-zero on the first broken rule, which is why `build.bat` stops when 
 
 ### SimBot
 
-Plays 10,000 random terms, applying real choices and real monthly maths. At the end it prints how often each of the eight endings happened, plus the highest personal balance reached. It is the balance check: if one ending dominates, the numbers in `Constants.hpp` or the seed deltas need work.
+Plays 10,000 simulated terms (9,300 random runs and 700 targeted strategy runs across 7 archetypes), applying real choices, desk actions, and monthly maths. At the end it prints how often each of the eight endings happened, plus the highest personal balance reached. It is the balance check: if one ending dominates (over 60%), the numbers in `Constants.hpp` or the seed deltas need work.
 
 ## Continuous integration
 
